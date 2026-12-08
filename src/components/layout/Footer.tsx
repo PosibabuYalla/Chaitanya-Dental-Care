@@ -114,7 +114,9 @@ export default function Footer() {
       <ClayContainer className="relative mt-14">
         <div className="flex flex-col items-center justify-between gap-4 border-t border-ink/10 pt-6 text-xs text-ink-faint sm:flex-row">
         <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
-        <p>Emergency line: <span className="whitespace-nowrap">{siteConfig.emergencyPhone}</span> · Available 24/7</p>
+        <Link href="/bookings" className="transition-colors hover:text-ink-soft" data-cursor-hover>
+          Bookings Login
+        </Link>
         <p>
           Designed and Developed by{" "}
           <a
