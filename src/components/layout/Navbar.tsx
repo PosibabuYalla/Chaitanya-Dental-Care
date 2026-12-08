@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -25,6 +25,8 @@ const isActive = (pathname: string, href: string) =>
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  if (pathname.startsWith("/bookings")) return null;
 
   return (
     <>

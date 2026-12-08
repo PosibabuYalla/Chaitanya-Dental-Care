@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { LuCalendarPlus, LuPhone } from "react-icons/lu";
@@ -23,7 +23,7 @@ export default function MobileBookBar() {
     return () => window.removeEventListener("scroll", check);
   }, [pathname]);
 
-  if (pathname === "/appointment") return null;
+  if (pathname === "/appointment" || pathname.startsWith("/bookings")) return null;
 
   return (
     <AnimatePresence>

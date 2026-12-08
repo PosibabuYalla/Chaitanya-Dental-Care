@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
 import { LuX, LuCalendarDays, LuPhone } from "react-icons/lu";
@@ -10,9 +11,13 @@ const SESSION_KEY = "cdc_popup_dismissed";
 const DELAY_MS = 60_000; // 1 minute
 
 export default function BookingPopup() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    // Never show on admin routes
+    if (pathname.startsWith("/bookings")) return;
+
     // Don't show if already dismissed this session
     try {
       if (sessionStorage.getItem(SESSION_KEY)) return;
@@ -22,7 +27,7 @@ export default function BookingPopup() {
 
     const timer = setTimeout(() => setOpen(true), DELAY_MS);
     return () => clearTimeout(timer);
-  }, []);
+  }, [pathname]);
 
   function dismiss() {
     setOpen(false);
