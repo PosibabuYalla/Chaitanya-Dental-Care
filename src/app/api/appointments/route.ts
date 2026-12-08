@@ -33,6 +33,12 @@ export async function POST(req: NextRequest) {
     if (!name?.trim() || !village?.trim() || !phone?.trim()) {
       return Response.json({ error: "Name, village, and phone are required" }, { status: 400 });
     }
+    if (typeof name !== "string" || typeof village !== "string" ||
+        typeof phone !== "string" || typeof purpose !== "string" ||
+        name.length > 100 || village.length > 100 ||
+        phone.length > 20 || purpose.length > 500) {
+      return Response.json({ error: "Invalid input" }, { status: 400 });
+    }
 
     const client = await getClientPromise();
     const db = client.db("chaithanya_dental");

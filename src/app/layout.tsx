@@ -59,6 +59,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{`.entry-content{opacity:1!important;pointer-events:auto!important}.entry-overlay{display:none!important}`}</style>
         </noscript>
         <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="manifest" href="/manifest.json" />
+        <script dangerouslySetInnerHTML={{ __html: `if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');` }} />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Chaitanya Dental" />
+        <link rel="apple-touch-icon" href="/logo.png" />
       </head>
       <body className="flex min-h-full flex-col text-ink font-body">
         <JsonLd data={[dentistJsonLd(), websiteJsonLd()]} />
