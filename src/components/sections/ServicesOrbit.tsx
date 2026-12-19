@@ -104,6 +104,8 @@ export default function ServicesOrbit() {
                 src={treatingPhoto}
                 alt="Expert dental care at Chaitanya Dental Care"
                 fill
+                priority
+                quality={75}
                 sizes="(min-width: 1024px) 420px, 100vw"
                 className="object-cover object-center"
               />

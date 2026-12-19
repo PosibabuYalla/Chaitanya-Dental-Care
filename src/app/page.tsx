@@ -10,7 +10,6 @@ import DoctorsPreview from "@/components/sections/DoctorsPreview";
 import PatientStories from "@/components/sections/PatientStories";
 import BeforeAfter from "@/components/sections/BeforeAfter";
 import GalleryPreview from "@/components/sections/GalleryPreview";
-import BlogPreview from "@/components/sections/BlogPreview";
 import AppointmentCTA from "@/components/sections/AppointmentCTA";
 
 export const metadata: Metadata = pageMetadata({
@@ -34,7 +33,6 @@ export default function Home() {
       <TechnologySection />
       <BeforeAfter />
       <GalleryPreview />
-      <BlogPreview />
       <AppointmentCTA />
     </div>
   );
