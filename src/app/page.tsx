@@ -26,12 +26,12 @@ export default function Home() {
     <div>
       <Hero />
       <AboutSection />
+      <DoctorsPreview />
       <ServicesOrbit />
+      <PatientStories />
       <WhyChooseUs />
       <DentalJourney />
       <TechnologySection />
-      <DoctorsPreview />
-      <PatientStories />
       <BeforeAfter />
       <GalleryPreview />
       <BlogPreview />

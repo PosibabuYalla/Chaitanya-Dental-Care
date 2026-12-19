@@ -10,7 +10,6 @@ import MobileBookBar from "@/components/layout/MobileBookBar";
 import BookingPopup from "@/components/layout/BookingPopup";
 import AdminRouteHider from "@/components/layout/AdminRouteHider";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
-import ToothCursor from "@/components/cursor/ToothCursor";
 import PageTransition from "@/components/layout/PageTransition";
 import EntryLoader, { entryPlayedScript } from "@/components/layout/EntryLoader";
 
@@ -76,7 +75,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <EntryLoader>
-          <ToothCursor />
           <Navbar />
           <PageTransition>
             <main id="main-content" className="flex-1">
