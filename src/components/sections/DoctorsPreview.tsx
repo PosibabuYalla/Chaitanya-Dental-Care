@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import Image from "next/image";
-import Link from "next/link";
 import { LuArrowLeft, LuArrowRight, LuBriefcase } from "react-icons/lu";
 import { doctors } from "@/lib/data/doctors";
 
@@ -73,19 +72,19 @@ export default function DoctorsPreview() {
                 className="flex flex-col items-center rounded-2xl glass glass-highlight p-5 text-center transition-shadow hover:shadow-glass"
               >
                 {/* Circular photo */}
-                <div className="relative h-[88px] w-[88px] flex-shrink-0 overflow-hidden rounded-full border-2 border-sky/20 shadow">
+                <div className="relative h-32 w-32 flex-shrink-0 overflow-hidden rounded-full border-2 border-sky/20 shadow-glass-sm">
                   {doctor.photo ? (
                     <Image
                       src={doctor.photo}
                       alt={doctor.name}
                       fill
                       placeholder="blur"
-                      sizes="88px"
+                      sizes="128px"
                       className="object-cover object-top"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-sky/10">
-                      <span className="font-display text-2xl font-bold text-sky">
+                      <span className="font-display text-3xl font-bold text-sky">
                         {doctor.initials}
                       </span>
                     </div>
@@ -101,13 +100,6 @@ export default function DoctorsPreview() {
                   <LuBriefcase className="h-3 w-3 flex-shrink-0" />
                   <span>{doctor.experienceYears}+ Yrs Experience</span>
                 </div>
-
-                <Link
-                  href={`/team/${doctor.slug}`}
-                  className="mt-4 flex items-center gap-1 text-xs font-semibold text-sky transition-all hover:gap-2 hover:text-sky-deep"
-                >
-                  View Profile <LuArrowRight className="h-3.5 w-3.5" />
-                </Link>
               </motion.div>
             ))}
           </div>

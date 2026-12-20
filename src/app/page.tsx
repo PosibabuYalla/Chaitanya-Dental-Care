@@ -7,6 +7,7 @@ import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import DentalJourney from "@/components/sections/DentalJourney";
 import TechnologySection from "@/components/sections/TechnologySection";
 import DoctorsPreview from "@/components/sections/DoctorsPreview";
+import OurProgrammes from "@/components/sections/OurProgrammes";
 import PatientStories from "@/components/sections/PatientStories";
 import BeforeAfter from "@/components/sections/BeforeAfter";
 import GalleryPreview from "@/components/sections/GalleryPreview";
@@ -26,6 +27,7 @@ export default function Home() {
       <Hero />
       <AboutSection />
       <DoctorsPreview />
+      <OurProgrammes />
       <ServicesOrbit />
       <PatientStories />
       <WhyChooseUs />

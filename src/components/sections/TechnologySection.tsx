@@ -65,7 +65,7 @@ export default function TechnologySection() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.07 }}
               className="group relative overflow-hidden rounded-2xl shadow-md"
-              style={{ height: i === 0 || i === 4 ? 220 : 180 }}
+              style={{ height: i === 0 || i === 4 ? 300 : 260 }}
             >
               <Image
                 src={item.image}

@@ -36,13 +36,6 @@ const branches = [
     hours: "9 AM – 8 PM",
     mapsUrl: "https://maps.google.com/?q=Chaitanya+Dental+Care+Tadigadapa+Vijayawada",
   },
-  {
-    name: "Poranki Branch",
-    address: "Main Road, Poranki, Vijayawada",
-    phone: "+91 86397 99150",
-    hours: "9 AM – 8 PM",
-    mapsUrl: "https://maps.google.com/?q=Chaitanya+Dental+Care+Poranki+Vijayawada",
-  },
 ];
 
 const stats = [
@@ -90,7 +83,7 @@ export default function Hero() {
             {/* 2-branch chip */}
             <span className="inline-flex items-center gap-1.5 rounded-full border border-sky/25 bg-white/80 px-4 py-1.5 text-xs font-semibold text-sky-deep shadow-sm backdrop-blur-sm">
               <LuMapPin className="h-3.5 w-3.5" />
-              2 Branches · Tadigadapa &amp; Poranki · Vijayawada
+              Tadigadapa · Vijayawada
             </span>
 
             <h1 className="font-display text-[2.3rem] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
@@ -102,7 +95,7 @@ export default function Hero() {
 
             <p className="max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
               Expert dentistry by experienced specialists — from routine checkups to advanced
-              implants, orthodontics, and cosmetic treatments. Two convenient locations to serve you.
+              implants, orthodontics, and cosmetic treatments. Conveniently located in Tadigadapa, Vijayawada.
             </p>
 
             {/* Hours */}

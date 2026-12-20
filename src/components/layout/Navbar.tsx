@@ -14,7 +14,6 @@ const navLinks = [
   { href: "/about", label: "About" },
   { href: "/team", label: "Doctors" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -35,7 +34,7 @@ export default function Navbar() {
           <Logo tagline />
 
           {/* Nav */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          <nav className="hidden flex-nowrap items-center gap-0.5 lg:flex xl:gap-1" aria-label="Primary">
             {navLinks.map((link) => {
               const active = isActive(pathname, link.href);
               return (
@@ -45,7 +44,7 @@ export default function Navbar() {
                   aria-current={active ? "page" : undefined}
                   data-cursor-hover
                   className={cn(
-                    "relative px-3 py-2 text-sm font-semibold transition-colors xl:px-4",
+                    "relative whitespace-nowrap px-2.5 py-2 text-sm font-semibold transition-colors xl:px-3",
                     active ? "text-ink" : "text-ink-soft hover:text-ink",
                   )}
                 >
