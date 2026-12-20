@@ -30,16 +30,18 @@ const programmes = [
       { name: "Dr. Samata Avula", role: "Orthodontist", photo: samataPhoto },
     ],
     href: "/services/orthodontics",
-    /* gradient bg for the card */
-    cardGrad: "from-sky-50 via-blue-50 to-cyan-50",
-    /* accent colour for badge, number, chips */
-    accentBg: "bg-sky/15",
-    accentText: "text-sky-deep",
-    accentBadgeBg: "bg-sky text-white",
-    checkBg: "bg-sky/20 text-sky-deep",
-    btnBg: "bg-sky hover:bg-sky-deep shadow-sky/35",
-    borderColor: "border-sky/20",
-    numColor: "text-sky/15",
+    bgImage: "/smile-correction.png",
+    overlay: "from-sky-900/80 via-sky-800/70 to-sky-900/85",
+    accentBadgeBg: "bg-white/20 text-white border border-white/30",
+    checkBg: "bg-white/15 text-white border border-white/25",
+    btnBg: "bg-white text-sky-deep hover:bg-sky-50 shadow-white/20",
+    borderColor: "border-white/20",
+    numColor: "text-white/10",
+    accentText: "text-sky-100",
+    taglineColor: "text-sky-200",
+    teamLabelColor: "text-sky-200",
+    roleColor: "text-sky-200",
+    dividerColor: "via-white/20",
   },
   {
     id: "implants",
@@ -60,14 +62,18 @@ const programmes = [
       { name: "Dr. Sai Nath Bhukya", role: "Associate Surgeon", photo: sainathPhoto },
     ],
     href: "/services/dental-implants",
-    cardGrad: "from-emerald-50 via-teal-50 to-green-50",
-    accentBg: "bg-emerald-100",
-    accentText: "text-emerald-700",
-    accentBadgeBg: "bg-emerald-500 text-white",
-    checkBg: "bg-emerald-100 text-emerald-700",
-    btnBg: "bg-emerald-500 hover:bg-emerald-600 shadow-emerald-300/50",
-    borderColor: "border-emerald-200/60",
-    numColor: "text-emerald-500/15",
+    bgImage: "/full-mouth-restoration.png",
+    overlay: "from-emerald-900/80 via-teal-800/70 to-emerald-900/85",
+    accentBadgeBg: "bg-white/20 text-white border border-white/30",
+    checkBg: "bg-white/15 text-white border border-white/25",
+    btnBg: "bg-white text-emerald-700 hover:bg-emerald-50 shadow-white/20",
+    borderColor: "border-white/20",
+    numColor: "text-white/10",
+    accentText: "text-emerald-100",
+    taglineColor: "text-emerald-200",
+    teamLabelColor: "text-emerald-200",
+    roleColor: "text-emerald-200",
+    dividerColor: "via-white/20",
   },
 ];
 
@@ -110,8 +116,20 @@ export default function OurProgrammes() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.65, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className={`relative overflow-hidden rounded-3xl border ${prog.borderColor} bg-gradient-to-br ${prog.cardGrad} shadow-glass`}
+              className="relative overflow-hidden rounded-3xl shadow-glass-lg"
             >
+              {/* Background image */}
+              <Image
+                src={prog.bgImage}
+                alt={prog.title}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover object-center"
+              />
+
+              {/* Gradient overlay */}
+              <div className={`absolute inset-0 bg-gradient-to-br ${prog.overlay}`} />
+
               {/* Large watermark number */}
               <span
                 className={`pointer-events-none absolute -right-4 -top-4 select-none font-display text-[9rem] font-extrabold leading-none ${prog.numColor}`}
@@ -123,23 +141,23 @@ export default function OurProgrammes() {
 
                 {/* Top row: badge + number chip */}
                 <div className="flex items-center justify-between">
-                  <span className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest ${prog.accentBadgeBg}`}>
+                  <span className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest backdrop-blur-sm ${prog.accentBadgeBg}`}>
                     {prog.badge}
                   </span>
-                  <span className={`font-display text-sm font-extrabold ${prog.accentText} opacity-60`}>
+                  <span className="font-display text-sm font-extrabold text-white/40">
                     {prog.num}
                   </span>
                 </div>
 
                 {/* Title + tagline */}
                 <div>
-                  <h3 className="font-display text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
+                  <h3 className="font-display text-2xl font-extrabold leading-tight text-white sm:text-3xl">
                     {prog.title}
                   </h3>
-                  <p className={`mt-2 text-sm font-semibold italic ${prog.accentText}`}>
+                  <p className={`mt-2 text-sm font-semibold italic ${prog.taglineColor}`}>
                     {prog.tagline}
                   </p>
-                  <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/80">
                     {prog.description}
                   </p>
                 </div>
@@ -149,7 +167,7 @@ export default function OurProgrammes() {
                   {prog.features.map((f) => (
                     <span
                       key={f}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold ${prog.checkBg}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold backdrop-blur-sm ${prog.checkBg}`}
                     >
                       <LuCheck className="h-3 w-3 shrink-0" />
                       {f}
@@ -158,11 +176,11 @@ export default function OurProgrammes() {
                 </div>
 
                 {/* Divider */}
-                <div className={`h-px w-full bg-gradient-to-r from-transparent via-current to-transparent ${prog.accentText} opacity-15`} />
+                <div className={`h-px w-full bg-gradient-to-r from-transparent ${prog.dividerColor} to-transparent`} />
 
                 {/* Team */}
                 <div>
-                  <div className={`mb-3 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest ${prog.accentText}`}>
+                  <div className={`mb-3 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest ${prog.teamLabelColor}`}>
                     <LuUsers className="h-3.5 w-3.5" />
                     Dedicated Team
                   </div>
@@ -180,10 +198,10 @@ export default function OurProgrammes() {
                           />
                         </div>
                         <div>
-                          <p className="font-display text-sm font-bold leading-tight text-ink">
+                          <p className="font-display text-sm font-bold leading-tight text-white">
                             {member.name}
                           </p>
-                          <p className={`text-xs font-medium ${prog.accentText}`}>{member.role}</p>
+                          <p className={`text-xs font-medium ${prog.roleColor}`}>{member.role}</p>
                         </div>
                       </div>
                     ))}
@@ -193,7 +211,7 @@ export default function OurProgrammes() {
                 {/* CTA */}
                 <Link
                   href={prog.href}
-                  className={`inline-flex w-fit items-center gap-2 rounded-full px-6 py-2.5 font-display text-sm font-bold text-white shadow-lg transition-all hover:shadow-xl ${prog.btnBg}`}
+                  className={`inline-flex w-fit items-center gap-2 rounded-full px-6 py-2.5 font-display text-sm font-bold shadow-lg transition-all hover:shadow-xl ${prog.btnBg}`}
                 >
                   Explore Programme <LuArrowRight className="h-4 w-4" />
                 </Link>
