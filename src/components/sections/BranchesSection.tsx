@@ -79,7 +79,7 @@ function PhotoGrid({ branch }: { branch: typeof BRANCHES[number] }) {
         </span>
       </div>
       {/* 3 smaller photos */}
-      <div className={`grid gap-3 ${branch.subPhotos.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+      <div className={`grid gap-3 ${(branch.subPhotos.length as number) === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
         {branch.subPhotos.map((p) => (
           <div key={p.label} className="relative overflow-hidden rounded-xl" style={{ height: 110 }}>
             <Image
