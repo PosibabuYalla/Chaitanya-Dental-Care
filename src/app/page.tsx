@@ -12,6 +12,7 @@ import PatientStories from "@/components/sections/PatientStories";
 import BeforeAfter from "@/components/sections/BeforeAfter";
 import GalleryPreview from "@/components/sections/GalleryPreview";
 import AppointmentCTA from "@/components/sections/AppointmentCTA";
+import BranchesSection from "@/components/sections/BranchesSection";
 
 export const metadata: Metadata = pageMetadata({
   title: "Chaitanya Dental Care – Dentist in Tadigadapa, Vijayawada",
@@ -27,6 +28,7 @@ export default function Home() {
       <Hero />
       <AboutSection />
       <DoctorsPreview />
+      <BranchesSection />
       <OurProgrammes />
       <ServicesOrbit />
       <PatientStories />

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
-import { LuPhone, LuSearch, LuCalendarDays, LuMapPin, LuUser, LuClock, LuX, LuStethoscope, LuCheck, LuTrash2, LuDownload } from "react-icons/lu";
+import { LuPhone, LuSearch, LuCalendarDays, LuMapPin, LuUser, LuX, LuStethoscope, LuCheck, LuTrash2, LuDownload } from "react-icons/lu";
 
 interface Appointment {
   _id: string;
@@ -15,12 +15,6 @@ interface Appointment {
   createdAt: string;
 }
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-}
-function formatTime(iso: string) {
-  return new Date(iso).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-}
 
 export default function AppointmentsPage() {
   const router = useRouter();
@@ -87,10 +81,9 @@ export default function AppointmentsPage() {
 
   function exportCSV() {
     const rows = [
-      ["Name", "Village", "Phone", "Purpose", "Status", "Date", "Time"],
+      ["Name", "Village", "Phone", "Purpose", "Status"],
       ...appointments.map((a) => [
         a.name, a.village, a.phone, a.purpose || "", a.status || "pending",
-        formatDate(a.createdAt), formatTime(a.createdAt),
       ]),
     ];
     const csv = rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
@@ -211,12 +204,6 @@ export default function AppointmentsPage() {
                     <span className="text-sm text-ink-soft">{appt.purpose}</span>
                   </div>
                 )}
-                <div className="flex items-center gap-2">
-                  <LuClock className="h-3.5 w-3.5 text-ink-faint" />
-                  <span className="text-xs text-ink-faint">
-                    {formatDate(appt.createdAt)} · {formatTime(appt.createdAt)}
-                  </span>
-                </div>
               </div>
               <div className="flex shrink-0 items-center gap-2 sm:self-center">
                 <a

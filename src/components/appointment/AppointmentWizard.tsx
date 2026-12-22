@@ -2,31 +2,38 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { LuCircleCheck } from "react-icons/lu";
+import { LuCircleCheck, LuMapPin } from "react-icons/lu";
 import ClayContainer from "@/components/ui/ClayContainer";
 import ClayButton from "@/components/ui/ClayButton";
 import { ClayInput, ClayTextarea } from "@/components/ui/ClayInput";
+import { cn } from "@/lib/utils";
+
+type Branch = "tadigadapa" | "gurunakcolony";
 
 interface FormData {
   name: string;
   village: string;
   phone: string;
   purpose: string;
+  branch: Branch | "";
 }
 
-const initialData: FormData = { name: "", village: "", phone: "", purpose: "" };
+const BRANCHES: { id: Branch; label: string; name: string; address: string }[] = [
+  {
+    id: "tadigadapa",
+    label: "Branch 01",
+    name: "Tadigadapa – Poranki",
+    address: "Panchumarthi Complex, Tadigadapa, Poranki",
+  },
+  {
+    id: "gurunakcolony",
+    label: "Branch 02",
+    name: "Guru Nanak Colony",
+    address: "Road No. 2, Guru Nanak Colony, Vijayawada",
+  },
+];
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   OLD 6-STEP WIZARD — commented out, replaced by the simple form below
-   ─────────────────────────────────────────────────────────────────────────────
-   Steps were: 0=Treatment, 1=Doctor, 2=Date, 3=Time, 4=Details (name/village/phone/email/notes), 5=Confirm
-   Imports needed: useMemo, ClayVisual, StepProgress, services, doctors, cn
-   WizardData fields: treatmentSlug, doctorSlug, date, time, name, village, phone, email, notes
-   timeSlots: Morning / Afternoon / Evening with 6 slots each
-   dateChips: ["Today","Tomorrow","This Week","Next Week"]
-   canProceed checked per step; handleSubmit posted to /api/appointments with all fields
-   See git history (commit before this one) for the full JSX source.
-─────────────────────────────────────────────────────────────────────────────── */
+const initialData: FormData = { name: "", village: "", phone: "", purpose: "", branch: "" };
 
 export default function AppointmentWizard() {
   const [data, setData] = useState<FormData>(initialData);
@@ -35,6 +42,7 @@ export default function AppointmentWizard() {
   const [error, setError] = useState("");
 
   const isValid =
+    data.branch !== "" &&
     data.name.trim() !== "" &&
     data.village.trim() !== "" &&
     /^[\d\s+()-]{7,}$/.test(data.phone) &&
@@ -54,6 +62,7 @@ export default function AppointmentWizard() {
           village: data.village.trim(),
           phone: data.phone.trim(),
           purpose: data.purpose.trim(),
+          branch: data.branch,
         }),
       });
       if (!res.ok) throw new Error("Failed");
@@ -95,6 +104,35 @@ export default function AppointmentWizard() {
               onSubmit={handleSubmit}
               className="flex flex-col gap-5"
             >
+              {/* Branch selector */}
+              <div className="flex flex-col gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+                  Select Branch <span className="text-red-400">*</span>
+                </p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {BRANCHES.map((b) => (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => setData((d) => ({ ...d, branch: b.id }))}
+                      className={cn(
+                        "flex flex-col items-start gap-1 rounded-xl border p-3.5 text-left transition",
+                        data.branch === b.id
+                          ? "border-sky bg-sky/8 ring-2 ring-sky/30"
+                          : "border-sky-soft/40 bg-white/60 hover:border-sky/50 hover:bg-sky/5",
+                      )}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <LuMapPin className={cn("h-3.5 w-3.5 shrink-0", data.branch === b.id ? "text-sky-deep" : "text-ink-faint")} />
+                        <span className={cn("text-[10px] font-bold uppercase tracking-wide", data.branch === b.id ? "text-sky-deep" : "text-ink-faint")}>{b.label}</span>
+                      </div>
+                      <p className={cn("font-display text-sm font-bold leading-tight", data.branch === b.id ? "text-ink" : "text-ink-soft")}>{b.name}</p>
+                      <p className="text-[11px] leading-snug text-ink-faint">{b.address}</p>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <ClayInput
                 id="appt-name"
                 label="Full Name"

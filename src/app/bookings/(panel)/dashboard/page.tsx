@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { LuPhone, LuRefreshCw, LuCalendarDays, LuMapPin, LuUser, LuClock, LuStethoscope, LuCheck, LuTrash2 } from "react-icons/lu";
+import { LuPhone, LuRefreshCw, LuCalendarDays, LuMapPin, LuUser, LuStethoscope, LuCheck, LuTrash2 } from "react-icons/lu";
 import PushNotificationSetup from "@/components/admin/PushNotificationSetup";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
 
@@ -16,9 +16,6 @@ interface Appointment {
   createdAt: string;
 }
 
-function formatTime(iso: string) {
-  return new Date(iso).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-}
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -172,10 +169,6 @@ export default function DashboardPage() {
                       <span className="text-sm text-ink-soft">{appt.purpose}</span>
                     </div>
                   )}
-                  <div className="flex items-center gap-2">
-                    <LuClock className="h-3.5 w-3.5 shrink-0 text-ink-faint" />
-                    <span className="text-xs text-ink-faint">Booked at {formatTime(appt.createdAt)}</span>
-                  </div>
                 </div>
               </div>
               <div className="flex shrink-0 items-center gap-2 sm:self-center">

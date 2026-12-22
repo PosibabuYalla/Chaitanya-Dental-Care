@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import getClientPromise from "@/lib/mongodb";
+import type { Branch } from "@/lib/adminAuth";
 
 // Simple in-memory rate limiter: max 5 attempts per IP per 15 minutes
 const attempts = new Map<string, { count: number; resetAt: number }>();
@@ -25,6 +26,21 @@ function clearAttempts(ip: string) {
   attempts.delete(ip);
 }
 
+function getBranchEnvCreds(branch: Branch) {
+  if (branch === "tadigadapa") {
+    return {
+      username: (process.env.BRANCH1_USERNAME ?? "").trim(),
+      password: (process.env.BRANCH1_PASSWORD ?? "").trim(),
+      secret: (process.env.BRANCH1_SECRET ?? "").trim(),
+    };
+  }
+  return {
+    username: (process.env.BRANCH2_USERNAME ?? "").trim(),
+    password: (process.env.BRANCH2_PASSWORD ?? "").trim(),
+    secret: (process.env.BRANCH2_SECRET ?? "").trim(),
+  };
+}
+
 export async function POST(req: NextRequest) {
   const ip = getIp(req);
   if (isRateLimited(ip)) {
@@ -32,33 +48,39 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { username, password } = await req.json();
+    const { username, password, branch } = await req.json();
 
-    // Reject oversized inputs
-    if (typeof username !== "string" || typeof password !== "string" ||
-        username.length > 100 || password.length > 200) {
+    // Validate inputs
+    if (
+      typeof username !== "string" || typeof password !== "string" ||
+      username.length > 100 || password.length > 200
+    ) {
       return Response.json({ error: "Invalid input" }, { status: 400 });
     }
 
-    // Check MongoDB first (profile page may have updated credentials)
-    let expectedUser = (process.env.ADMIN_USERNAME ?? "").trim();
-    let expectedPass = (process.env.ADMIN_PASSWORD ?? "").trim();
+    if (branch !== "tadigadapa" && branch !== "gurunakcolony") {
+      return Response.json({ error: "Invalid branch" }, { status: 400 });
+    }
 
+    const envCreds = getBranchEnvCreds(branch as Branch);
+    let expectedUser = envCreds.username;
+    let expectedPass = envCreds.password;
+    const secret = envCreds.secret;
+
+    // Check MongoDB for branch-specific credential overrides
     try {
       const client = await getClientPromise();
       const db = client.db("chaithanya_dental");
-      const doc = await db.collection("admin_config").findOne({ key: "credentials" });
+      const doc = await db.collection("admin_config").findOne({ key: `credentials_${branch}` });
       if (doc?.username) expectedUser = (doc.username as string).trim();
       if (doc?.password) expectedPass = (doc.password as string).trim();
     } catch {
       // Fall back to env vars if DB unavailable
     }
 
-    const secret = (process.env.ADMIN_SECRET ?? "").trim();
-
     if (username.trim() === expectedUser && password.trim() === expectedPass) {
       clearAttempts(ip);
-      return Response.json({ success: true, token: secret });
+      return Response.json({ success: true, token: secret, branch });
     }
 
     return Response.json({ error: "Invalid username or password" }, { status: 401 });

@@ -81,6 +81,27 @@ export const valueItems: ValueItem[] = [
   { title: "Patient Education", description: "We ensure every patient understands their treatment and feels confident in their decisions.", variant: "chair" },
 ];
 
+export const branches = [
+  {
+    id: "tadigadapa",
+    label: "Branch 01",
+    name: "Tadigadapa – Poranki",
+    address: "1st & 3rd Floor, Center, Panchumarthi Complex, Tadigadapa, Poranki, Vijayawada, Andhra Pradesh 521137",
+    shortAddress: "Panchumarthi Complex, Tadigadapa, Poranki",
+    phone: "+91 86397 99150",
+    mapsUrl: "https://maps.google.com/?q=Chaitanya+Dental+Care+Tadigadapa+Poranki+Vijayawada",
+  },
+  {
+    id: "gurunanak",
+    label: "Branch 02",
+    name: "Guru Nanak Colony",
+    address: "4th Floor, Upstairs Union Bank, Road No. 2, Guru Nanak Colony, Vijayawada, Andhra Pradesh 520008",
+    shortAddress: "Road No. 2, Guru Nanak Colony, Vijayawada",
+    phone: "+91 86397 99150",
+    mapsUrl: "https://maps.app.goo.gl/onk3pcQqHYJUG1Mn9?g_st=aw",
+  },
+];
+
 export const whyChooseUs = [
   "Clinical Excellence",
   "In-House CAD/CAM Technology",

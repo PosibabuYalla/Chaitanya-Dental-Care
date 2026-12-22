@@ -11,9 +11,10 @@ import {
   LuLogOut,
   LuMenu,
   LuUser,
-  LuX,
+  LuMapPin,
 } from "react-icons/lu";
 import { cn } from "@/lib/utils";
+import { BRANCH_LABELS, type Branch } from "@/lib/adminAuth";
 
 const NAV = [
   { href: "/bookings/dashboard",    label: "Dashboard",    icon: LuLayoutDashboard },
@@ -55,15 +56,27 @@ export default function AdminPanelLayout({ children }: { children: React.ReactNo
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [showLogout, setShowLogout] = useState(false);
+  const [branch, setBranch] = useState<Branch | null>(null);
 
   useEffect(() => {
-    if (!sessionStorage.getItem("admin_token")) router.replace("/bookings");
+    if (!sessionStorage.getItem("admin_token")) {
+      router.replace("/bookings");
+      return;
+    }
+    const b = sessionStorage.getItem("admin_branch") as Branch | null;
+    if (b === "tadigadapa" || b === "gurunakcolony") setBranch(b);
   }, [router]);
 
   function logout() {
+    const b = sessionStorage.getItem("admin_branch");
     sessionStorage.removeItem("admin_token");
-    router.replace("/bookings");
+    sessionStorage.removeItem("admin_branch");
+    if (b === "tadigadapa") router.replace("/bookings/tadigadapa");
+    else if (b === "gurunakcolony") router.replace("/bookings/gurunakcolony");
+    else router.replace("/bookings");
   }
+
+  const branchInfo = branch ? BRANCH_LABELS[branch] : null;
 
   return (
     <div className="fixed inset-0 z-[200] flex bg-ivory-deep">
@@ -75,16 +88,25 @@ export default function AdminPanelLayout({ children }: { children: React.ReactNo
         )}
       >
         {/* Logo */}
-        <div className="flex items-center border-b border-sky-soft/20 px-5 py-4">
+        <div className="flex flex-col border-b border-sky-soft/20 px-5 py-4 gap-2">
           <Image
             src="/logo.png"
             alt="Chaitanya Dental"
             width={1983}
             height={793}
             sizes="180px"
-            className="h-10 w-auto"
+            className="h-16 w-auto max-w-[230px] object-contain object-left"
             priority
           />
+          {branchInfo && (
+            <div className="flex items-center gap-1.5 rounded-lg bg-sky/8 px-2.5 py-1.5">
+              <LuMapPin className="h-3 w-3 shrink-0 text-sky-deep" />
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wide text-sky-deep leading-none">{branchInfo.label}</p>
+                <p className="truncate text-[11px] font-semibold text-ink leading-snug mt-0.5">{branchInfo.short}</p>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Nav */}
@@ -135,7 +157,7 @@ export default function AdminPanelLayout({ children }: { children: React.ReactNo
           <button onClick={() => setOpen(true)} className="rounded-lg p-1.5 text-ink-soft hover:bg-sky/10" aria-label="Open sidebar">
             <LuMenu className="h-5 w-5" />
           </button>
-          <Image src="/logo.png" alt="Chaitanya Dental" width={1983} height={793} sizes="120px" className="h-8 w-auto" />
+          <Image src="/logo.png" alt="Chaitanya Dental" width={1983} height={793} sizes="120px" className="h-8 w-auto max-w-[140px] object-contain" />
           <button onClick={() => setShowLogout(true)} className="rounded-lg p-1.5 text-ink-soft hover:bg-red-50 hover:text-red-500" aria-label="Logout">
             <LuLogOut className="h-5 w-5" />
           </button>
@@ -143,9 +165,16 @@ export default function AdminPanelLayout({ children }: { children: React.ReactNo
 
         {/* Desktop top bar */}
         <header className="hidden items-center justify-between border-b border-sky-soft/20 bg-white/80 px-6 py-3 backdrop-blur-md lg:flex">
-          <p className="font-display text-sm font-bold text-ink">
-            {NAV.find((n) => n.href === pathname)?.label ?? "Admin"}
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="font-display text-sm font-bold text-ink">
+              {NAV.find((n) => n.href === pathname)?.label ?? "Admin"}
+            </p>
+            {branchInfo && (
+              <span className="rounded-full bg-sky/10 px-2.5 py-0.5 text-xs font-semibold text-sky-deep">
+                {branchInfo.name}
+              </span>
+            )}
+          </div>
           <button
             onClick={() => setShowLogout(true)}
             className="flex items-center gap-2 rounded-full border border-sky-soft/40 px-4 py-2 text-xs font-semibold text-ink-soft transition hover:border-red-200 hover:bg-red-50 hover:text-red-500"

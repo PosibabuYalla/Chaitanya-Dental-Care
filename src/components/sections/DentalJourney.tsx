@@ -1,88 +1,184 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
+import Link from "next/link";
+import { LuArrowRight, LuCalendarDays } from "react-icons/lu";
 import { journeySteps } from "@/lib/data/site";
+import smilingPatientsPhoto from "@/components/gallery/Path_healthier_smile.png";
 
-const stepIcons = [
-  /* 01 Consultation */
-  <svg key="1" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
-    <path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4l4 4 4-4h4a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinejoin="round" />
-    <path d="M8 10h8M8 6h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>,
-  /* 02 Diagnosis */
-  <svg key="2" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
-    <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M21 21l-4.35-4.35" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    <path d="M8 11h6M11 8v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>,
-  /* 03 Treatment Plan */
-  <svg key="3" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
-    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-    <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>,
-  /* 04 Procedure */
-  <svg key="4" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
-    <path d="M12 2C9.5 2 7.5 3.5 6.5 5.5C5.5 3.5 3.5 2 2 4C0.5 6 1.5 9 3 11C4 12.5 5 14 5.5 16C6 18 6 20 7 21C7.5 21.5 8 21 8.5 20C9 19 9.5 17 10 16C10.5 15 11 14.5 12 14.5C13 14.5 13.5 15 14 16C14.5 17 15 19 15.5 20C16 21 16.5 21.5 17 21C18 20 18 18 18.5 16C19 14 20 12.5 21 11C22.5 9 23.5 6 22 4C20.5 2 18.5 3.5 17.5 5.5C16.5 3.5 14.5 2 12 2Z" stroke="currentColor" strokeWidth="1.5" fill="none" />
-  </svg>,
-  /* 05 Recovery */
-  <svg key="5" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
-    <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M12 7v5l3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>,
-  /* 06 Healthy Smile */
-  <svg key="6" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
-    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    <path d="M9 9h.01M15 9h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-  </svg>,
-];
+const stepEmojis = ["📅", "🖥️", "📋", "🦷", "🛡️", "✨"];
 
 export default function DentalJourney() {
   return (
-    <section className="relative py-16 sm:py-24">
+    <section
+      className="relative overflow-hidden py-16 sm:py-24"
+      style={{
+        background: "linear-gradient(155deg, #dbeeff 0%, #eef6ff 40%, #ffffff 72%)",
+      }}
+    >
+      {/* decorative tooth watermark */}
+      <svg
+        viewBox="0 0 200 220"
+        fill="none"
+        className="pointer-events-none absolute right-4 top-4 h-56 w-56 opacity-[0.05] lg:right-10 lg:top-6 lg:h-72 lg:w-72"
+      >
+        <path
+          d="M100 10C75 10 55 28 45 48C35 28 15 10 5 30C-5 50 5 80 20 100C32 116 42 134 46 155C50 175 50 195 58 205C63 210 68 205 72 195C76 185 80 170 84 158C88 146 93 140 100 140C107 140 112 146 116 158C120 170 124 185 128 195C132 205 137 210 142 205C150 195 150 175 154 155C158 134 168 116 180 100C195 80 205 50 195 30C185 10 165 28 155 48C145 28 125 10 100 10Z"
+          fill="#1a7fd4"
+        />
+      </svg>
+
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
 
-        {/* Header */}
-        <div className="mb-12 flex flex-col items-center gap-4 text-center">
-          <span className="glass-pill inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-sky-deep">
-            The Journey
-          </span>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
-            Your Path to a Healthier Smile
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-12 flex flex-col items-center gap-3 text-center"
+        >
+          <div className="flex items-center gap-3">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-sky-deep/50" />
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-sky-deep">
+              Our Care Process
+            </span>
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-sky-deep/50" />
+          </div>
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            Your Path to a{" "}
+            <span className="text-sky-deep">Healthier Smile</span>
           </h2>
-          <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="max-w-xl text-base leading-relaxed text-slate-500">
             A clear, guided process from first consultation to a smile you&apos;re proud of.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="relative">
-          {/* Connecting line — desktop */}
-          <div className="absolute left-0 right-0 top-9 hidden h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent lg:block" />
+        {/* Main content: image left, steps right */}
+        <div className="grid items-stretch gap-8 lg:grid-cols-[42%_1fr] lg:gap-12">
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-6 lg:gap-3">
-            {journeySteps.map((step, i) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="relative flex flex-col items-center gap-3 rounded-2xl glass glass-highlight px-4 py-6 text-center"
-              >
-                {/* Icon circle with step badge */}
-                <div className="relative flex h-[4rem] w-[4rem] items-center justify-center rounded-full glass-tint ring-2 ring-white/60">
-                  <div className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-sky text-[9px] font-bold text-white shadow-sm">
+          {/* LEFT — smiling patients photo */}
+          <motion.div
+            initial={{ opacity: 0, x: -28 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-hidden rounded-3xl shadow-xl"
+            style={{ minHeight: 420 }}
+          >
+            <Image
+              src={smilingPatientsPhoto}
+              alt="Happy patients with healthy smiles at Chaitanya Dental Care"
+              fill
+              className="object-cover object-top"
+              sizes="(min-width: 1024px) 42vw, 100vw"
+            />
+
+            {/* gradient overlay at bottom */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0e5fad]/80 via-transparent to-transparent" />
+
+            {/* floating stat badges */}
+            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
+              <div className="flex flex-col rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm ring-1 ring-white/25">
+                <span className="font-display text-2xl font-extrabold text-white">10,000+</span>
+                <span className="text-xs font-medium text-white/80">Happy Patients</span>
+              </div>
+              <div className="flex flex-col rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm ring-1 ring-white/25">
+                <span className="font-display text-2xl font-extrabold text-white">5.0 ★</span>
+                <span className="text-xs font-medium text-white/80">Google Rating</span>
+              </div>
+              <div className="flex flex-col rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm ring-1 ring-white/25">
+                <span className="font-display text-2xl font-extrabold text-white">30+</span>
+                <span className="text-xs font-medium text-white/80">Years Experience</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* RIGHT — 6 steps in 2×3 grid */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            {journeySteps.map((step, i) => {
+              const isLast = i === 5;
+              return (
+                <motion.div
+                  key={step.number}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className={`relative overflow-hidden rounded-2xl px-4 py-4 shadow-sm transition-shadow hover:shadow-md ${
+                    isLast
+                      ? "bg-gradient-to-br from-[#1a7fd4] to-[#0e5fad]"
+                      : "bg-white"
+                  }`}
+                >
+                  {/* oversized number watermark */}
+                  <span
+                    className={`pointer-events-none absolute -right-1 -top-3 font-display text-[4.5rem] font-black leading-none select-none ${
+                      isLast ? "text-white/10" : "text-sky/8"
+                    }`}
+                  >
                     {step.number}
-                  </div>
-                  <span className="text-sky-deep">{stepIcons[i]}</span>
-                </div>
+                  </span>
 
-                <h3 className="font-display text-sm font-bold text-ink">{step.title}</h3>
-                <p className="text-xs leading-relaxed text-slate-500">{step.description}</p>
-              </motion.div>
-            ))}
+                  {/* emoji + number badge row */}
+                  <div className="mb-3 flex items-center gap-2.5">
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-2xl ${
+                        isLast ? "bg-white/20" : "bg-gradient-to-br from-sky/15 to-sky/5"
+                      }`}
+                    >
+                      {stepEmojis[i]}
+                    </div>
+                    <span
+                      className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-extrabold ${
+                        isLast
+                          ? "bg-white/25 text-white"
+                          : "bg-gradient-to-br from-[#38b6e8] to-[#1a7fd4] text-white"
+                      }`}
+                    >
+                      {step.number}
+                    </span>
+                  </div>
+
+                  <h3
+                    className={`font-display text-sm font-bold leading-snug ${
+                      isLast ? "text-white" : "text-ink"
+                    }`}
+                  >
+                    {step.title}
+                  </h3>
+                  <p
+                    className={`mt-1.5 text-xs leading-relaxed ${
+                      isLast ? "text-white/75" : "text-slate-500"
+                    }`}
+                  >
+                    {step.description}
+                  </p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
+
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="mt-10 flex justify-center"
+        >
+          <Link
+            href="/appointment"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#38b6e8] to-[#1a7fd4] px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky/30 transition-all hover:shadow-xl hover:shadow-sky/40"
+          >
+            <LuCalendarDays className="h-4 w-4" />
+            Book Your Appointment
+            <LuArrowRight className="h-4 w-4" />
+          </Link>
+        </motion.div>
+
       </div>
     </section>
   );

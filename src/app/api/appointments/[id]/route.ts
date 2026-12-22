@@ -1,13 +1,12 @@
 import { NextRequest } from "next/server";
 import { ObjectId } from "mongodb";
 import getClientPromise from "@/lib/mongodb";
-
-function auth(req: NextRequest) {
-  return req.headers.get("x-admin-token") === process.env.ADMIN_SECRET?.trim();
-}
+import { getBranchFromToken } from "@/lib/adminAuth";
 
 export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!auth(req)) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  const branch = getBranchFromToken(req.headers.get("x-admin-token"));
+  if (!branch) return Response.json({ error: "Unauthorized" }, { status: 401 });
+
   try {
     const { id } = await params;
     if (!ObjectId.isValid(id)) {
@@ -15,7 +14,15 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     }
     const client = await getClientPromise();
     const db = client.db("chaithanya_dental");
-    await db.collection("appointments").deleteOne({ _id: new ObjectId(id) });
+
+    // Build branch filter: tadigadapa admin also owns legacy appointments with no branch
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const branchFilter: any =
+      branch === "tadigadapa"
+        ? { $or: [{ branch: "tadigadapa" }, { branch: { $exists: false } }] }
+        : { branch };
+
+    await db.collection("appointments").deleteOne({ _id: new ObjectId(id), ...branchFilter });
     return Response.json({ success: true });
   } catch {
     return Response.json({ error: "Failed to delete" }, { status: 500 });
@@ -23,7 +30,9 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!auth(req)) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  const branch = getBranchFromToken(req.headers.get("x-admin-token"));
+  if (!branch) return Response.json({ error: "Unauthorized" }, { status: 401 });
+
   try {
     const { id } = await params;
     const { status } = await req.json();
@@ -35,8 +44,15 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     }
     const client = await getClientPromise();
     const db = client.db("chaithanya_dental");
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const branchFilter: any =
+      branch === "tadigadapa"
+        ? { $or: [{ branch: "tadigadapa" }, { branch: { $exists: false } }] }
+        : { branch };
+
     await db.collection("appointments").updateOne(
-      { _id: new ObjectId(id) },
+      { _id: new ObjectId(id), ...branchFilter },
       { $set: { status, updatedAt: new Date() } },
     );
     return Response.json({ success: true });

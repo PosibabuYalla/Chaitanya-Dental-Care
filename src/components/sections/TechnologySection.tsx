@@ -4,29 +4,26 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
-import { Stagger, staggerItem } from "@/components/ui/RevealOnScroll";
 import { techItems } from "@/lib/data/site";
-import crownMillingImg from "@/components/gallery/inhouse-crown-milling.jpeg";
+import crownMillingImg    from "@/components/gallery/inhouse-crown-milling.jpeg";
 import printingAlignersImg from "@/components/gallery/3d-printing-aligners.jpeg";
-import shadingMachineImg from "@/components/gallery/Shading_Machine.jpeg";
-import customShadeImg from "@/components/gallery/custom-shade-glazing.jpeg";
-import cbtMachineImg from "@/components/gallery/inhouse-cbt-machine.jpeg";
+import shadingMachineImg  from "@/components/gallery/Shading_Machine.jpeg";
+import customShadeImg     from "@/components/gallery/custom-shade-glazing.jpeg";
+import cbtMachineImg      from "@/components/gallery/inhouse-cbt-machine.jpeg";
 
-const techPhotos = [
-  { label: "In-House CBCT Machine",   sublabel: "3D Cone-Beam Imaging",      image: cbtMachineImg          },
-  { label: "In-House Crown Milling",  sublabel: "Same-Day CAD/CAM Crowns",   image: crownMillingImg        },
-  { label: "3D Aligner Printing",     sublabel: "Precision Orthodontics",     image: printingAlignersImg    },
-  { label: "Shade Matching Machine",  sublabel: "Aesthetic Accuracy",         image: shadingMachineImg      },
-  { label: "Custom Shade & Glazing",  sublabel: "Lifelike Restorations",      image: customShadeImg         },
-];
+const images = [cbtMachineImg, crownMillingImg, printingAlignersImg, shadingMachineImg, customShadeImg];
+
+const techCards = techItems.map((item, i) => ({ ...item, image: images[i], num: `0${i + 1}` }));
 
 export default function TechnologySection() {
+  const [featured, ...rest] = techCards;
+
   return (
     <section className="relative overflow-hidden py-16 sm:py-28">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
 
         {/* Header */}
-        <div className="mb-10 flex flex-col items-center gap-4 text-center sm:mb-12">
+        <div className="mb-10 flex flex-col items-center gap-4 text-center sm:mb-14">
           <span className="glass-pill inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-sky-deep">
             Technology
           </span>
@@ -38,50 +35,77 @@ export default function TechnologySection() {
           </p>
         </div>
 
-        {/* Technology list */}
-        <Stagger className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
-          {techItems.map((tech, i) => (
-            <motion.div
-              key={tech.name}
-              variants={staggerItem}
-              className="flex flex-col gap-2 rounded-2xl glass glass-highlight p-5"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl glass-tint">
-                <span className="font-display text-lg font-extrabold text-sky">0{i + 1}</span>
-              </div>
-              <h3 className="font-display text-sm font-bold text-ink leading-snug">{tech.name}</h3>
-              <p className="text-xs leading-relaxed text-slate-500">{tech.description}</p>
-            </motion.div>
-          ))}
-        </Stagger>
+        {/* Bento grid */}
+        <div className="flex flex-col gap-4 lg:flex-row">
 
-        {/* Real photo showcase of in-house technology */}
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-5">
-          {techPhotos.map((item, i) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
-              className="group relative overflow-hidden rounded-2xl shadow-md"
-              style={{ height: i === 0 || i === 4 ? 300 : 260 }}
-            >
-              <Image
-                src={item.image}
-                alt={item.label}
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 50vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-3">
-                <p className="text-[12px] font-bold text-white leading-tight">{item.label}</p>
-                <p className="mt-0.5 text-[11px] text-white/70">{item.sublabel}</p>
-              </div>
-            </motion.div>
-          ))}
+          {/* Featured card — left, full height */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="group relative overflow-hidden rounded-3xl lg:w-[38%]"
+            style={{ minHeight: 500 }}
+          >
+            <Image
+              src={featured.image}
+              alt={featured.name}
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 38vw, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            {/* gradient */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
+
+            {/* number badge */}
+            <span className="absolute left-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm text-sm font-bold text-white ring-1 ring-white/25">
+              {featured.num}
+            </span>
+
+            {/* text */}
+            <div className="absolute bottom-0 left-0 right-0 p-6">
+              <h3 className="font-display text-xl font-bold text-white sm:text-2xl">{featured.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/75">{featured.description}</p>
+            </div>
+          </motion.div>
+
+          {/* 2×2 grid — right */}
+          <div className="grid grid-cols-2 gap-4 lg:w-[62%]">
+            {rest.map((card, i) => (
+              <motion.div
+                key={card.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative overflow-hidden rounded-2xl"
+                style={{ minHeight: 240 }}
+              >
+                <Image
+                  src={card.image}
+                  alt={card.name}
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 30vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                {/* gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+
+                {/* number badge */}
+                <span className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold text-white ring-1 ring-white/25">
+                  {card.num}
+                </span>
+
+                {/* text */}
+                <div className="absolute bottom-0 left-0 right-0 p-4">
+                  <h3 className="font-display text-sm font-bold text-white leading-snug sm:text-base">{card.name}</h3>
+                  <p className="mt-1 text-[11px] leading-relaxed text-white/70 sm:text-xs">{card.description}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         {/* CTA */}

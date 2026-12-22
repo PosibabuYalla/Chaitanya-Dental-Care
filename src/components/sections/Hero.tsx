@@ -30,11 +30,18 @@ function VideoBackground() {
 
 const branches = [
   {
-    name: "Tadigadapa Branch",
-    address: "Main Road, Tadigadapa, Vijayawada",
+    name: "Tadigadapa – Poranki",
+    address: "Panchumarthi Complex, Tadigadapa, Poranki",
     phone: "+91 86397 99150",
     hours: "9 AM – 8 PM",
-    mapsUrl: "https://maps.google.com/?q=Chaitanya+Dental+Care+Tadigadapa+Vijayawada",
+    mapsUrl: "https://maps.google.com/?q=Chaitanya+Dental+Care+Tadigadapa+Poranki+Vijayawada",
+  },
+  {
+    name: "Guru Nanak Colony",
+    address: "Road No. 2, Guru Nanak Colony, Vijayawada",
+    phone: "+91 86397 99150",
+    hours: "9 AM – 8 PM",
+    mapsUrl: "https://maps.app.goo.gl/onk3pcQqHYJUG1Mn9?g_st=aw",
   },
 ];
 
@@ -83,12 +90,11 @@ export default function Hero() {
             {/* 2-branch chip */}
             <span className="inline-flex items-center gap-1.5 rounded-full border border-sky/25 bg-white/80 px-4 py-1.5 text-xs font-semibold text-sky-deep shadow-sm backdrop-blur-sm">
               <LuMapPin className="h-3.5 w-3.5" />
-              Tadigadapa · Vijayawada
+              Tadigadapa · Guru Nanak Colony
             </span>
 
-            <h1 className="font-display text-[2.3rem] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
-              Your Trusted{" "}
-              <span className="text-sky">Dental Care</span>
+            <h1 className="font-display text-[2.3rem] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[2.75rem] xl:text-[3.5rem]">
+              <span className="whitespace-nowrap">Your Trusted{" "}<span className="text-sky">Dental Care</span></span>
               <br />
               in Vijayawada
             </h1>
@@ -186,14 +192,14 @@ export default function Hero() {
                     href={b.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-sky px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-sky-deep"
+                    className="flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-sky px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-sky-deep"
                   >
-                    <LuNavigation className="h-3.5 w-3.5" />
+                    <LuNavigation className="h-3.5 w-3.5 shrink-0" />
                     Get Directions
                   </a>
                   <a
                     href={`tel:${b.phone.replace(/\s/g, "")}`}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-sky/25 bg-white px-3 py-2 text-[12px] font-semibold text-sky-deep transition-colors hover:border-sky/50"
+                    className="flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-sky/25 bg-white px-3 py-2 text-[12px] font-semibold text-sky-deep transition-colors hover:border-sky/50"
                   >
                     Call Now
                   </a>

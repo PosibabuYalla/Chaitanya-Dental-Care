@@ -1,9 +1,10 @@
 import { NextRequest } from "next/server";
 import getClientPromise from "@/lib/mongodb";
+import { getBranchFromToken } from "@/lib/adminAuth";
 
 export async function POST(req: NextRequest) {
-  const auth = req.headers.get("x-admin-token");
-  if (auth !== process.env.ADMIN_SECRET?.trim()) {
+  const branch = getBranchFromToken(req.headers.get("x-admin-token"));
+  if (!branch) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -12,10 +13,10 @@ export async function POST(req: NextRequest) {
     const client = await getClientPromise();
     const db = client.db("chaithanya_dental");
 
-    // Upsert by endpoint so the same device doesn't duplicate
+    // Upsert by endpoint so the same device doesn't duplicate; store branch to scope notifications
     await db.collection("push_subscriptions").updateOne(
       { "subscription.endpoint": subscription.endpoint },
-      { $set: { subscription, updatedAt: new Date() } },
+      { $set: { subscription, branch, updatedAt: new Date() } },
       { upsert: true },
     );
 
@@ -27,8 +28,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const auth = req.headers.get("x-admin-token");
-  if (auth !== process.env.ADMIN_SECRET?.trim()) {
+  if (!getBranchFromToken(req.headers.get("x-admin-token"))) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 

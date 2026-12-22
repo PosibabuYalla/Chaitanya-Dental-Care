@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import getClientPromise from "@/lib/mongodb";
+import { getBranchFromToken } from "@/lib/adminAuth";
 import { setVapidDetails, sendNotification } from "web-push";
 
 setVapidDetails(
@@ -8,11 +9,12 @@ setVapidDetails(
   process.env.VAPID_PRIVATE_KEY ?? "",
 );
 
-async function sendPushNotifications(payload: { title: string; body: string }) {
+async function sendPushNotifications(payload: { title: string; body: string }, branch: string) {
   try {
     const client = await getClientPromise();
     const db = client.db("chaithanya_dental");
-    const subs = await db.collection("push_subscriptions").find({}).toArray();
+    // Only notify admins subscribed for this branch
+    const subs = await db.collection("push_subscriptions").find({ branch }).toArray();
     await Promise.allSettled(
       subs.map((doc) =>
         sendNotification(doc.subscription, JSON.stringify(payload)).catch(() => {
@@ -28,16 +30,21 @@ async function sendPushNotifications(payload: { title: string; body: string }) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, village, phone, purpose } = body;
+    const { name, village, phone, purpose, branch } = body;
 
     if (!name?.trim() || !village?.trim() || !phone?.trim()) {
       return Response.json({ error: "Name, village, and phone are required" }, { status: 400 });
     }
-    if (typeof name !== "string" || typeof village !== "string" ||
-        typeof phone !== "string" || typeof purpose !== "string" ||
-        name.length > 100 || village.length > 100 ||
-        phone.length > 20 || purpose.length > 500) {
+    if (
+      typeof name !== "string" || typeof village !== "string" ||
+      typeof phone !== "string" || typeof purpose !== "string" ||
+      name.length > 100 || village.length > 100 ||
+      phone.length > 20 || purpose.length > 500
+    ) {
       return Response.json({ error: "Invalid input" }, { status: 400 });
+    }
+    if (branch !== "tadigadapa" && branch !== "gurunakcolony") {
+      return Response.json({ error: "Branch selection is required" }, { status: 400 });
     }
 
     const client = await getClientPromise();
@@ -48,15 +55,15 @@ export async function POST(req: NextRequest) {
       village: village.trim(),
       phone: phone.trim(),
       purpose: purpose?.trim() || "",
+      branch,
       status: "pending",
       createdAt: new Date(),
     });
 
-    // Fire push notification to all logged-in admin devices (non-blocking)
     sendPushNotifications({
       title: "New Appointment Booked",
       body: `${name.trim()} · ${village.trim()} · ${phone.trim()}`,
-    });
+    }, branch);
 
     return Response.json({ success: true }, { status: 201 });
   } catch (err) {
@@ -66,8 +73,10 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const auth = req.headers.get("x-admin-token");
-  if (auth !== process.env.ADMIN_SECRET) {
+  const token = req.headers.get("x-admin-token");
+  const branch = getBranchFromToken(token);
+
+  if (!branch) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -80,28 +89,38 @@ export async function GET(req: NextRequest) {
     const search = searchParams.get("search")?.trim() ?? "";
     const dateParam = searchParams.get("date"); // YYYY-MM-DD
 
+    // Always scope to this branch; legacy appointments (no branch field) go to tadigadapa
+    const branchClause =
+      branch === "tadigadapa"
+        ? { $or: [{ branch: "tadigadapa" }, { branch: { $exists: false } }] }
+        : { branch };
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const filter: Record<string, any> = {};
+    const clauses: any[] = [branchClause];
 
     if (search) {
-      filter.$or = [
-        { name: { $regex: search, $options: "i" } },
-        { phone: { $regex: search, $options: "i" } },
-        { village: { $regex: search, $options: "i" } },
-      ];
+      clauses.push({
+        $or: [
+          { name: { $regex: search, $options: "i" } },
+          { phone: { $regex: search, $options: "i" } },
+          { village: { $regex: search, $options: "i" } },
+        ],
+      });
     } else if (dateParam) {
       const start = new Date(dateParam);
       start.setHours(0, 0, 0, 0);
       const end = new Date(start);
       end.setDate(end.getDate() + 1);
-      filter.createdAt = { $gte: start, $lt: end };
+      clauses.push({ createdAt: { $gte: start, $lt: end } });
     } else if (!all) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const tomorrow = new Date(today);
       tomorrow.setDate(tomorrow.getDate() + 1);
-      filter.createdAt = { $gte: today, $lt: tomorrow };
+      clauses.push({ createdAt: { $gte: today, $lt: tomorrow } });
     }
+
+    const filter = clauses.length === 1 ? clauses[0] : { $and: clauses };
 
     const appointments = await db
       .collection("appointments")

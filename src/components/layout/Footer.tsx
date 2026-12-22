@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LuInstagram, LuFacebook, LuTwitter, LuYoutube, LuMapPin, LuPhone, LuMail, LuClock } from "react-icons/lu";
-import { navLinks, siteConfig } from "@/lib/data/site";
+import { navLinks, siteConfig, branches } from "@/lib/data/site";
 import { services } from "@/lib/data/services";
 import ClayContainer from "@/components/ui/ClayContainer";
 import Logo from "@/components/layout/Logo";
@@ -72,11 +72,25 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <h3 className="font-display text-sm font-bold uppercase tracking-wide text-ink">Visit Us</h3>
-          <address className="flex flex-col gap-4 not-italic">
-          <p className="flex items-start gap-2.5 text-sm text-ink-soft">
-            <LuMapPin className="mt-0.5 h-4 w-4 shrink-0 text-coral-deep" /> {siteConfig.address}
-          </p>
+          <h3 className="font-display text-sm font-bold uppercase tracking-wide text-ink">Our Branches</h3>
+          <address className="flex flex-col gap-5 not-italic">
+            {branches.map((branch) => (
+              <div key={branch.id} className="flex flex-col gap-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-coral-deep">
+                  {branch.label} — {branch.name}
+                </span>
+                <a
+                  href={branch.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 text-sm text-ink-soft transition-colors hover:text-ink"
+                  data-cursor-hover
+                >
+                  <LuMapPin className="mt-0.5 h-4 w-4 shrink-0 text-coral-deep" />
+                  {branch.address}
+                </a>
+              </div>
+            ))}
           <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="flex items-center gap-2.5 text-sm text-ink-soft hover:text-ink" data-cursor-hover>
             <LuPhone className="h-4 w-4 shrink-0 text-coral-deep" /> {siteConfig.phone}
           </a>
