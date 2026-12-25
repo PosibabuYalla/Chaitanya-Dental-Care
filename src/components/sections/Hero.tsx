@@ -39,8 +39,7 @@ const branches = [
   {
     name: "Guru Nanak Colony",
     address: "Road No. 2, Guru Nanak Colony, Vijayawada",
-    phone: "+91 86397 99150",
-    secondaryPhone: "+91 94026 33333",
+    phone: "+91 94026 33333",
     hours: "9 AM – 8 PM",
     mapsUrl: "https://maps.app.goo.gl/onk3pcQqHYJUG1Mn9?g_st=aw",
   },

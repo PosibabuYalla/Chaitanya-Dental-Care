@@ -47,9 +47,8 @@ const BRANCHES = [
     features: ["Modern Treatment Rooms", "Expert Specialists", "Comfortable Lounge"],
     address: "4th Floor, Upstairs Union Bank, Road No. 2, Guru Nanak Colony, Vijayawada – 520008",
     hours: "Mon–Sat 9:00 AM – 8:00 PM  ·  Sun 10 AM – 2 PM",
-    phone: "+91 86397 99150",
-    secondaryPhone: "+91 94026 33333",
-    whatsapp: "https://wa.me/918639799150",
+    phone: "+91 94026 33333",
+    whatsapp: "https://wa.me/9402633333",
     mapsUrl: "https://maps.app.goo.gl/onk3pcQqHYJUG1Mn9?g_st=aw",
     mainPhoto: operatingRoom,
     subPhotos: [
