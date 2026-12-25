@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import ClayContainer from "@/components/ui/ClayContainer";
 import { SectionKicker } from "@/components/ui/ClaySection";
 import HeroPhoto from "@/components/ui/HeroPhoto";
-import teamPhoto from "@/components/gallery/Doctors page image.webp";
+import teamPhoto from "@/components/gallery/team-real.png";
 
 export default function TeamHero() {
   return (
@@ -28,7 +28,7 @@ export default function TeamHero() {
           </p>
         </motion.div>
 
-        <HeroPhoto src={teamPhoto} alt="Our dentists discussing a treatment plan with a patient" className="object-[50%_40%]" />
+        <HeroPhoto src={teamPhoto} alt="Chaitanya Dental Care full team" className="object-[50%_30%]" />
       </ClayContainer>
     </section>
   );

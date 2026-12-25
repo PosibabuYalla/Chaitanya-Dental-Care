@@ -37,6 +37,14 @@ import treatingPatients from "@/components/gallery/Treating_Patients.jpg";
 import sedationKids from "@/components/gallery/sedation-kids.jpeg";
 import sedationKidsFull from "@/components/gallery/sedation-kids-full.jpeg";
 
+// Real photos from assets
+import teamReal from "@/components/gallery/team-real.png";
+import withKids from "@/components/gallery/with-kids.png";
+import ceramicBridge from "@/components/gallery/ceramic-bridge.png";
+import ceramicArchBranded from "@/components/gallery/ceramic-arch-branded.png";
+import ceramicArchBlue from "@/components/gallery/ceramic-arch-blue.png";
+import dentalModel3d from "@/components/gallery/dental-model-3d.png";
+
 // Add a pair here and it appears in the gallery's Before & After tab; the
 // first pair is also the homepage "Real Results" slider.
 export const beforeAfterPairs: BeforeAfterPair[] = [{ before: beforeTeeth, after: afterTeeth }];
@@ -98,6 +106,16 @@ export const galleryItems: GalleryItem[] = [
   { id: "pat2", category: "Patients", caption: "Treating patients", tone: "pink", variant: "sparkle", span: "wide", image: treatingPatients },
   { id: "pat3", category: "Patients", caption: "Conscious sedation for kids", tone: "sky", variant: "child", span: "square", image: sedationKids },
   { id: "pat4", category: "Patients", caption: "Pediatric dental care", tone: "coral", variant: "child", span: "tall", image: sedationKidsFull },
+  { id: "pat5", category: "Patients", caption: "Dr. Chaitanya with young patients", tone: "sky", variant: "child", span: "wide", image: withKids },
+
+  // Team
+  { id: "team1", category: "Team", caption: "The Chaitanya Dental Care team", tone: "sky", variant: "sparkle", span: "large", image: teamReal },
+
+  // In-house lab work
+  { id: "lab1", category: "Technology", caption: "Chaitanya Dental Care — Center for Advanced Oral Rehabilitation", tone: "ivory", variant: "crown", span: "large", image: ceramicArchBranded },
+  { id: "lab2", category: "Technology", caption: "In-house ceramic arch — precision milled and glazed", tone: "lavender", variant: "crown", span: "wide", image: ceramicArchBlue },
+  { id: "lab3", category: "Technology", caption: "Ceramic bridge from in-house CAD/CAM lab", tone: "coral", variant: "crown", span: "square", image: ceramicBridge },
+  { id: "lab4", category: "Technology", caption: "3D printed dental arch model", tone: "sky", variant: "scanner", span: "square", image: dentalModel3d },
 ];
 
 export const galleryCategories = ["All", ...Array.from(new Set(galleryItems.map((g) => g.category)))];

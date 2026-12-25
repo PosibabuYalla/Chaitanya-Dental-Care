@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
 import { LuArrowRight, LuUsers, LuStar, LuShield } from "react-icons/lu";
-import receptionClinicPhoto from "@/components/gallery/Reception-clinic.jpg";
+import receptionClinicPhoto from "@/components/gallery/with-kids.png";
 
 const stats = [
   {
@@ -88,7 +88,7 @@ export default function AboutSection() {
                 priority
                 quality={75}
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[50%_30%]"
               />
             </div>
 
