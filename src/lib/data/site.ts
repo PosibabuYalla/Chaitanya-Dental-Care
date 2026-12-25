@@ -6,6 +6,7 @@ export const siteConfig = {
   tagline: "Dentistry with Precision. Care with Purpose.",
   description: "Dental care driven by clinical excellence, precision, and ethical patient-centred treatment.",
   phone: "+91 86397 99150",
+  secondaryPhone: "+91 94026 33333",
   emergencyPhone: "+91 98765 00000",
   email: "care@chaitanyadental.example",
   address: "1st and 3rd Floor, Center, Panchumarthi Complex, Tadigadapa, Poranki, Andhra Pradesh 521137",
@@ -65,11 +66,11 @@ export const journeySteps: JourneyStep[] = [
 ];
 
 export const techItems: TechItem[] = [
-  { name: "Digital Intraoral Scanner", description: "Impression-free 3D scans for crowns, aligners, and implants.", variant: "scanner" },
-  { name: "Low-Radiation Digital X-Ray", description: "Faster, safer diagnostics with up to 80% less radiation.", variant: "xray" },
-  { name: "3D Cone-Beam Imaging", description: "Full jaw visualisation for precise implant and surgical planning.", variant: "xray" },
-  { name: "CAD/CAM Milling", description: "Same-day, custom-milled crowns designed and produced on-site.", variant: "crown" },
-  { name: "Laser Dentistry", description: "Minimally invasive soft-tissue treatment with faster healing.", variant: "sparkle" },
+  { name: "3D Cone-Beam Imaging", description: "Full 3D jaw scan for precise implant placement, surgical planning, and accurate diagnosis.", variant: "xray" },
+  { name: "CAD/CAM Milling", description: "Same-day, custom-milled crowns and bridges designed and produced in-house.", variant: "crown" },
+  { name: "3D Aligner Printing", description: "High-resolution in-house 3D printing for dental aligners and precision prosthetic models.", variant: "scanner" },
+  { name: "Ceramic Shade Glazing", description: "VITA-certified ceramic furnace for firing and glazing lifelike crowns and veneers.", variant: "sparkle" },
+  { name: "Custom Shade Matching", description: "Precision shade calibration so every restoration blends seamlessly with natural teeth.", variant: "sparkle" },
 ];
 
 export const valueItems: ValueItem[] = [

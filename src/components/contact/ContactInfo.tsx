@@ -3,7 +3,8 @@ import ClayContainer from "@/components/ui/ClayContainer";
 import { siteConfig } from "@/lib/data/site";
 
 const cards = [
-  { icon: LuPhone, label: "Call Us", value: siteConfig.phone, href: `tel:${siteConfig.phone.replace(/\s/g, "")}` },
+  { icon: LuPhone, label: "Tadigadapa", value: siteConfig.phone, href: `tel:${siteConfig.phone.replace(/\s/g, "")}` },
+  { icon: LuPhone, label: "Guru Nanak Colony", value: siteConfig.secondaryPhone, href: `tel:${siteConfig.secondaryPhone.replace(/\s/g, "")}` },
   { icon: LuMail, label: "Email Us", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
 ];
 
@@ -42,7 +43,7 @@ export default function ContactInfo() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
             {cards.map(({ icon: Icon, label, value, href }) => {
               const content = (
                 <div className="glass glass-highlight flex h-full flex-col gap-3 p-5">

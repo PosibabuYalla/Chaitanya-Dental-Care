@@ -94,6 +94,9 @@ export default function Footer() {
           <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="flex items-center gap-2.5 text-sm text-ink-soft hover:text-ink" data-cursor-hover>
             <LuPhone className="h-4 w-4 shrink-0 text-coral-deep" /> {siteConfig.phone}
           </a>
+          <a href={`tel:${siteConfig.secondaryPhone.replace(/\s/g, "")}`} className="flex items-center gap-2.5 text-sm text-ink-soft hover:text-ink" data-cursor-hover>
+            <LuPhone className="h-4 w-4 shrink-0 text-coral-deep" /> {siteConfig.secondaryPhone}
+          </a>
           <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2.5 text-sm text-ink-soft hover:text-ink" data-cursor-hover>
             <LuMail className="h-4 w-4 shrink-0 text-coral-deep" /> {siteConfig.email}
           </a>

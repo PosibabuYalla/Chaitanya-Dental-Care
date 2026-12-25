@@ -35,6 +35,7 @@ const branches: HeroBranch[] = [
     name: "Tadigadapa – Poranki",
     address: "Panchumarthi Complex, Tadigadapa, Poranki",
     phone: "+91 86397 99150",
+    secondaryPhone: "+91 94026 33333",
     hours: "9 AM – 8 PM",
     mapsUrl: "https://maps.google.com/?q=Chaitanya+Dental+Care+Tadigadapa+Poranki+Vijayawada",
   },
@@ -70,8 +71,14 @@ export default function Hero() {
       <VideoBackground />
 
       {/* Gradient overlay — left opaque for text, right transparent for video */}
+      {/* Mobile: solid white so text is readable over the video at any width */}
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 lg:hidden"
+        style={{ background: "rgba(255,255,255,0.93)", zIndex: 2 }}
+      />
+      {/* Desktop: fade right so video shows through on the right half */}
+      <div
+        className="pointer-events-none absolute inset-0 hidden lg:block"
         style={{
           background:
             "linear-gradient(to right, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.93) 28%, rgba(255,255,255,0.75) 48%, rgba(255,255,255,0.30) 70%, rgba(255,255,255,0.10) 100%)",
@@ -96,8 +103,9 @@ export default function Hero() {
               Tadigadapa · Guru Nanak Colony
             </span>
 
-            <h1 className="font-display text-[2.3rem] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[2.75rem] xl:text-[3.5rem]">
-              <span className="whitespace-nowrap">Your Trusted{" "}<span className="text-sky">Dental Care</span></span>
+            <h1 className="font-display text-[2rem] font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[2.75rem] xl:text-[3.5rem]">
+              Your Trusted{" "}
+              <span className="text-sky">Dental Care</span>
               <br />
               in Vijayawada
             </h1>
@@ -129,12 +137,20 @@ export default function Hero() {
                 Book an Appointment
                 <LuArrowRight className="h-4 w-4" />
               </Link>
-              <a
-                href="tel:+918639799150"
-                className="flex items-center justify-center gap-2 rounded-full border-2 border-sky/30 bg-white/80 px-7 py-4 font-display text-sm font-semibold text-sky-deep backdrop-blur-sm transition-all hover:border-sky/60 hover:bg-white/95"
-              >
-                +91 86397 99150
-              </a>
+              <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
+                <a
+                  href="tel:+918639799150"
+                  className="flex items-center justify-center gap-2 rounded-full border-2 border-sky/30 bg-white/80 px-7 py-4 font-display text-sm font-semibold text-sky-deep backdrop-blur-sm transition-all hover:border-sky/60 hover:bg-white/95"
+                >
+                  +91 86397 99150
+                </a>
+                <a
+                  href="tel:+919402633333"
+                  className="flex items-center justify-center gap-2 rounded-full border-2 border-sky/30 bg-white/80 px-7 py-4 font-display text-sm font-semibold text-sky-deep backdrop-blur-sm transition-all hover:border-sky/60 hover:bg-white/95"
+                >
+                  +91 94026 33333
+                </a>
+              </div>
             </div>
 
             {/* Trust badges */}
