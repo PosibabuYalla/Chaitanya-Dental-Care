@@ -1,9 +1,11 @@
 import type { Doctor } from "@/lib/types";
-import chaitanyaPhoto from "@/components/gallery/doctors/dr-chaitanya.jpeg";
-import sainathPhoto from "@/components/gallery/doctors/dr-sainath.jpeg";
-import abhiramPhoto from "@/components/gallery/doctors/dr-abhiram.png";
-import samataPhoto from "@/components/gallery/doctors/dr-samata-avula.jpeg";
-import sravaniPhoto from "@/components/gallery/doctors/dr-sravani.jpeg";
+import chaitanyaPhoto   from "@/components/gallery/doctors/dr-chaitanya.jpeg";
+import abhiramPhoto     from "@/components/gallery/doctors/dr-abhiram.png";
+import bhagyaSriPhoto   from "@/components/gallery/doctors/dr-bhagya-sri.png";
+import ganeshPhoto      from "@/components/gallery/doctors/dr-ganesh-koneru.png";
+import sravaniPhoto     from "@/components/gallery/doctors/dr-sravani-new.png";
+import samataPhoto      from "@/components/gallery/doctors/dr-samata-avula.jpeg";
+import sainathPhoto     from "@/components/gallery/doctors/dr-sainath.jpeg";
 
 export const doctors: Doctor[] = [
   {
@@ -44,6 +46,78 @@ export const doctors: Doctor[] = [
     photo: abhiramPhoto,
   },
   {
+    slug: "vasanthi",
+    name: "Dr. Vasanthi",
+    initials: "VT",
+    specialty: "Associate Doctor — General Dentist",
+    category: "Dental Surgeons",
+    qualifications: ["BDS"],
+    experienceYears: 4,
+    languages: ["Telugu", "English"],
+    tone: "coral",
+    bio: "Dr. Vasanthi is a compassionate general dentist committed to delivering thorough, patient-centred care. She approaches every case with attention to detail and a focus on making patients feel at ease throughout their treatment.",
+    philosophy: "A good dentist listens before they treat — understanding the patient's concerns is the first step to providing the right care.",
+    treatments: ["Routine Check-ups", "Tooth Fillings", "Scaling & Polishing", "Tooth Extractions", "Preventive Care"],
+    education: [
+      { degree: "BDS", institute: "Dental College, Andhra Pradesh", year: "2020" },
+    ],
+  },
+  {
+    slug: "bhagya-sri-v",
+    name: "Dr. Bhagya Sri V",
+    initials: "BS",
+    specialty: "Associate Doctor — Endodontist & Root Canal Specialist",
+    category: "Dental Surgeons",
+    qualifications: ["BDS", "MDS (Endodontics)"],
+    experienceYears: 4,
+    languages: ["Telugu", "English"],
+    tone: "lavender",
+    bio: "Dr. Bhagya Sri V is a skilled endodontist specialising in root canal treatments, including complex multi-rooted cases. Her precise technique and use of rotary instrumentation ensure comfortable, long-lasting results.",
+    philosophy: "A painless root canal is not a myth — with the right technique and care, it can be as comfortable as a routine filling.",
+    treatments: ["Root Canal Treatment", "Re-treatment", "Pulpotomy", "Apexification", "Post & Core"],
+    education: [
+      { degree: "MDS (Endodontics)", institute: "Dental College, Andhra Pradesh", year: "2022" },
+      { degree: "BDS", institute: "Dental College, Andhra Pradesh", year: "2019" },
+    ],
+    photo: bhagyaSriPhoto,
+  },
+  {
+    slug: "ganesh-koneru",
+    name: "Dr. Ganesh Koneru",
+    initials: "GK",
+    specialty: "Associate Doctor — General Dentist",
+    category: "Dental Surgeons",
+    qualifications: ["BDS"],
+    experienceYears: 6,
+    languages: ["Telugu", "English", "Hindi"],
+    tone: "sky",
+    bio: "Dr. Ganesh Koneru brings a steady, experienced hand to general and restorative dentistry. His methodical approach and clear patient communication make complex procedures straightforward and comfortable.",
+    philosophy: "Patient trust is earned one appointment at a time — honesty, care, and consistency are the foundations of good dentistry.",
+    treatments: ["Tooth Fillings", "Extractions", "Scaling", "Crown & Bridge", "Preventive Dentistry"],
+    education: [
+      { degree: "BDS", institute: "Dental College, Andhra Pradesh", year: "2018" },
+    ],
+    photo: ganeshPhoto,
+  },
+  {
+    slug: "sravani-chodagudi",
+    name: "Dr. Sravani Chodagudi",
+    initials: "SC",
+    specialty: "Associate Doctor — General Dentist",
+    category: "Dental Surgeons",
+    qualifications: ["BDS"],
+    experienceYears: 5,
+    languages: ["Telugu", "English"],
+    tone: "pink",
+    bio: "Dr. Sravani Chodagudi brings 5 years of experience in general dentistry, with a focus on preventive care, restorations, and patient education. Her calm, patient approach is especially appreciated by anxious patients.",
+    philosophy: "Prevention is always better than cure. Helping patients understand and maintain their oral health is the most rewarding part of the job.",
+    treatments: ["Routine Check-ups", "Tooth Fillings", "Scaling & Polishing", "Tooth Extractions", "Preventive Care"],
+    education: [
+      { degree: "BDS", institute: "Dental College, Andhra Pradesh", year: "2021" },
+    ],
+    photo: sravaniPhoto,
+  },
+  {
     slug: "samata-avula",
     name: "Dr. Samata Avula",
     initials: "SA",
@@ -79,42 +153,6 @@ export const doctors: Doctor[] = [
       { degree: "BDS", institute: "Dental College, Andhra Pradesh", year: "2022" },
     ],
     photo: sainathPhoto,
-  },
-  {
-    slug: "sravani-chodagudi",
-    name: "Dr. Sravani Chodagudi",
-    initials: "SC",
-    specialty: "Associate Doctor — General Dentist",
-    category: "Dental Surgeons",
-    qualifications: ["BDS"],
-    experienceYears: 5,
-    languages: ["Telugu", "English"],
-    tone: "pink",
-    bio: "Dr. Sravani Chodagudi brings 5 years of experience in general dentistry, with a focus on preventive care, restorations, and patient education. Her calm, patient approach is especially appreciated by anxious patients.",
-    philosophy: "Prevention is always better than cure. Helping patients understand and maintain their oral health is the most rewarding part of the job.",
-    treatments: ["Routine Check-ups", "Tooth Fillings", "Scaling & Polishing", "Tooth Extractions", "Preventive Care"],
-    education: [
-      { degree: "BDS", institute: "Dental College, Andhra Pradesh", year: "2021" },
-    ],
-    photo: sravaniPhoto,
-  },
-  {
-    slug: "bhagya-sri-v",
-    name: "Dr. Bhagya Sri V",
-    initials: "BS",
-    specialty: "Associate Doctor — Endodontist & Root Canal Specialist",
-    category: "Dental Surgeons",
-    qualifications: ["BDS", "MDS (Endodontics)"],
-    experienceYears: 4,
-    languages: ["Telugu", "English"],
-    tone: "lavender",
-    bio: "Dr. Bhagya Sri V is a skilled endodontist specialising in root canal treatments, including complex multi-rooted cases. Her precise technique and use of rotary instrumentation ensure comfortable, long-lasting results.",
-    philosophy: "A painless root canal is not a myth — with the right technique and care, it can be as comfortable as a routine filling.",
-    treatments: ["Root Canal Treatment", "Re-treatment", "Pulpotomy", "Apexification", "Post & Core"],
-    education: [
-      { degree: "MDS (Endodontics)", institute: "Dental College, Andhra Pradesh", year: "2022" },
-      { degree: "BDS", institute: "Dental College, Andhra Pradesh", year: "2019" },
-    ],
   },
 ];
 

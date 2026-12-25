@@ -21,7 +21,7 @@ type BranchData = {
   id: string; index: string; area: string; name: string; description: string;
   features: string[]; address: string; hours: string; phone: string;
   secondaryPhone?: string; whatsapp: string; mapsUrl: string;
-  mainPhoto: StaticImageData; subPhotos: { src: StaticImageData; label: string }[]; flip: boolean;
+  mainPhoto: StaticImageData | string; subPhotos: { src: StaticImageData; label: string }[]; flip: boolean;
 };
 
 const BRANCHES: BranchData[] = [
@@ -59,7 +59,7 @@ const BRANCHES: BranchData[] = [
     phone: "+91 94026 33333",
     whatsapp: "https://wa.me/9402633333",
     mapsUrl: "https://maps.app.goo.gl/onk3pcQqHYJUG1Mn9?g_st=aw",
-    mainPhoto: operatingRoom,
+    mainPhoto: "/SecondBranch.png",
     subPhotos: [
       { src: operatingArea,   label: "Operating Area" },
       { src: crownMilling,    label: "Crown Milling" },
@@ -78,7 +78,7 @@ function PhotoGrid({ branch }: { branch: BranchData }) {
           src={branch.mainPhoto}
           alt={`${branch.name} main photo`}
           fill
-          className="object-cover"
+          className={`object-cover ${typeof branch.mainPhoto === "string" ? "object-top" : ""}`}
           sizes="(min-width: 1024px) 44vw, 90vw"
         />
         {/* Rating badge */}

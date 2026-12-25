@@ -9,9 +9,12 @@ import { doctors } from "@/lib/data/doctors";
 const PREVIEW_SLUGS = [
   "venigalla-chaitanya",
   "dhanya-abhiram-kamireddy",
-  "sai-nath-bhukya",
-  "samata-avula",
+  "vasanthi",
+  "bhagya-sri-v",
+  "ganesh-koneru",
   "sravani-chodagudi",
+  "samata-avula",
+  "sai-nath-bhukya",
 ];
 const PER_PAGE = 4;
 
