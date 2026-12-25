@@ -7,7 +7,7 @@ import { LuArrowRight, LuUsers, LuCheck } from "react-icons/lu";
 import abhiramPhoto from "@/components/gallery/doctors/dr-abhiram.png";
 import samataPhoto from "@/components/gallery/doctors/dr-samata-avula.jpeg";
 import chaitanyaPhoto from "@/components/gallery/doctors/dr-chaitanya.jpeg";
-import sainathPhoto from "@/components/gallery/doctors/dr-sainath.jpeg";
+import sravaniPhoto from "@/components/gallery/doctors/dr-sravani.jpeg";
 
 /* ─── data ───────────────────────────────────────────────────────────── */
 const programmes = [
@@ -59,7 +59,7 @@ const programmes = [
     ],
     team: [
       { name: "Dr. Krishna Chaitanya", role: "Implantologist & Lead Surgeon", photo: chaitanyaPhoto },
-      { name: "Dr. Sai Nath Bhukya", role: "Associate Surgeon", photo: sainathPhoto },
+      { name: "Dr. Sravani Chodagudi", role: "Associate Surgeon", photo: sravaniPhoto },
     ],
     href: "/services/dental-implants",
     bgImage: "/full-mouth-restoration.png",

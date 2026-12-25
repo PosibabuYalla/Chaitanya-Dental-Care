@@ -98,6 +98,7 @@ export const branches = [
     address: "4th Floor, Upstairs Union Bank, Road No. 2, Guru Nanak Colony, Vijayawada, Andhra Pradesh 520008",
     shortAddress: "Road No. 2, Guru Nanak Colony, Vijayawada",
     phone: "+91 86397 99150",
+    secondaryPhone: "+91 94026 33333",
     mapsUrl: "https://maps.app.goo.gl/onk3pcQqHYJUG1Mn9?g_st=aw",
   },
 ];

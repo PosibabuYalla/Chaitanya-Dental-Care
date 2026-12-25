@@ -40,6 +40,7 @@ const branches = [
     name: "Guru Nanak Colony",
     address: "Road No. 2, Guru Nanak Colony, Vijayawada",
     phone: "+91 86397 99150",
+    secondaryPhone: "+91 94026 33333",
     hours: "9 AM – 8 PM",
     mapsUrl: "https://maps.app.goo.gl/onk3pcQqHYJUG1Mn9?g_st=aw",
   },
@@ -56,7 +57,7 @@ const stats = [
       </svg>
     ),
   },
-  { value: "30+", label: "Years of Experience", icon: <LuShield className="h-5 w-5 shrink-0 text-sky" /> },
+  { value: "20+", label: "Years of Experience", icon: <LuShield className="h-5 w-5 shrink-0 text-sky" /> },
 ];
 
 export default function Hero() {
@@ -204,6 +205,14 @@ export default function Hero() {
                     Call Now
                   </a>
                 </div>
+                {"secondaryPhone" in b && b.secondaryPhone && (
+                  <a
+                    href={`tel:${b.secondaryPhone.replace(/\s/g, "")}`}
+                    className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-sky-deep"
+                  >
+                    Alt: {b.secondaryPhone}
+                  </a>
+                )}
               </motion.div>
             ))}
           </motion.div>

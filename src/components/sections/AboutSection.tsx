@@ -23,7 +23,7 @@ const stats = [
   },
   {
     icon: <LuShield className="h-6 w-6 text-sky" />,
-    value: "30+",
+    value: "20+",
     label: "Years of Experience",
   },
 ];

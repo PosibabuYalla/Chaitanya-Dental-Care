@@ -13,10 +13,10 @@ export const doctors: Doctor[] = [
     specialty: "Dental Surgeon & Implantologist",
     category: "Dental Surgeons",
     qualifications: ["BDS"],
-    experienceYears: 30,
+    experienceYears: 20,
     languages: ["Telugu", "English", "Hindi"],
     tone: "sky",
-    bio: "Dr. Krishna Chaitanya Venigalla founded Chaitanya Dental Care with a vision to redefine dental care through clinical excellence, precision, and ethical patient-centred treatment. With over 30 years of experience, his expertise spans dental implants, oral surgery, and full-mouth rehabilitation.",
+    bio: "Dr. Krishna Chaitanya Venigalla founded Chaitanya Dental Care with a vision to redefine dental care through clinical excellence, precision, and ethical patient-centred treatment. With over 20 years of experience, his expertise spans dental implants, oral surgery, and full-mouth rehabilitation.",
     philosophy: "Dentistry should be driven by clinical judgement and the individual needs of every patient — not commercial targets. The patient's well-being comes first.",
     treatments: ["Dental Implants", "Full-Mouth Rehabilitation", "CAD/CAM Prosthetics", "Oral Surgery"],
     education: [
@@ -114,24 +114,6 @@ export const doctors: Doctor[] = [
     education: [
       { degree: "MDS (Endodontics)", institute: "Dental College, Andhra Pradesh", year: "2022" },
       { degree: "BDS", institute: "Dental College, Andhra Pradesh", year: "2019" },
-    ],
-  },
-  {
-    slug: "sai-venkat-nimmagadda",
-    name: "Dr. Sai Venkat Nimmagadda",
-    initials: "SV",
-    specialty: "Associate Doctor — Oral & Maxillofacial Surgery",
-    category: "Dental Surgeons",
-    qualifications: ["BDS", "MDS (Pursuing)"],
-    experienceYears: 2,
-    languages: ["Telugu", "English"],
-    tone: "coral",
-    bio: "Dr. Sai Venkat Nimmagadda is an oral and maxillofacial surgery resident, bringing advanced surgical training to complex extractions, jaw procedures, and minor oral surgeries. His dedication to learning and precision makes him a valued member of the team.",
-    philosophy: "Surgery is as much about judgement as it is about skill — knowing when and how to intervene makes all the difference.",
-    treatments: ["Complex Extractions", "Wisdom Tooth Removal", "Minor Oral Surgery", "Jaw Procedures", "Pre-prosthetic Surgery"],
-    education: [
-      { degree: "MDS (Oral & Maxillofacial Surgery) — Pursuing", institute: "Dental College, Andhra Pradesh", year: "2026" },
-      { degree: "BDS", institute: "Dental College, Andhra Pradesh", year: "2023" },
     ],
   },
 ];

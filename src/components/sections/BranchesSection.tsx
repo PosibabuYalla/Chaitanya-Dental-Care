@@ -48,6 +48,7 @@ const BRANCHES = [
     address: "4th Floor, Upstairs Union Bank, Road No. 2, Guru Nanak Colony, Vijayawada – 520008",
     hours: "Mon–Sat 9:00 AM – 8:00 PM  ·  Sun 10 AM – 2 PM",
     phone: "+91 86397 99150",
+    secondaryPhone: "+91 94026 33333",
     whatsapp: "https://wa.me/918639799150",
     mapsUrl: "https://maps.app.goo.gl/onk3pcQqHYJUG1Mn9?g_st=aw",
     mainPhoto: operatingRoom,
@@ -58,9 +59,11 @@ const BRANCHES = [
     ],
     flip: true,
   },
-] as const;
+];
 
-function PhotoGrid({ branch }: { branch: typeof BRANCHES[number] }) {
+type Branch = typeof BRANCHES[number];
+
+function PhotoGrid({ branch }: { branch: Branch }) {
   return (
     <div className="flex flex-col gap-3">
       {/* Main large photo */}
@@ -100,7 +103,7 @@ function PhotoGrid({ branch }: { branch: typeof BRANCHES[number] }) {
   );
 }
 
-function DetailsPanel({ branch }: { branch: typeof BRANCHES[number] }) {
+function DetailsPanel({ branch }: { branch: Branch }) {
   return (
     <div className="flex flex-col justify-center gap-5">
       {/* label */}
@@ -156,12 +159,22 @@ function DetailsPanel({ branch }: { branch: typeof BRANCHES[number] }) {
             icon: <LuPhone className="h-4 w-4 shrink-0 text-slate-400" />,
             label: "Phone",
             content: (
-              <a
-                href={`tel:${branch.phone.replace(/\s/g, "")}`}
-                className="text-sky-deep hover:underline underline-offset-2"
-              >
-                {branch.phone}
-              </a>
+              <span className="flex flex-col gap-1">
+                <a
+                  href={`tel:${branch.phone.replace(/\s/g, "")}`}
+                  className="text-sky-deep hover:underline underline-offset-2"
+                >
+                  {branch.phone}
+                </a>
+                {"secondaryPhone" in branch && branch.secondaryPhone && (
+                  <a
+                    href={`tel:${branch.secondaryPhone.replace(/\s/g, "")}`}
+                    className="text-sky-deep hover:underline underline-offset-2"
+                  >
+                    {branch.secondaryPhone}
+                  </a>
+                )}
+              </span>
             ),
           },
         ].map(({ icon, label, content }) => (
