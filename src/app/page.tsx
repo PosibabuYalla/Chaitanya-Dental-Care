@@ -15,10 +15,10 @@ import AppointmentCTA from "@/components/sections/AppointmentCTA";
 import BranchesSection from "@/components/sections/BranchesSection";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Chaitanya Dental Care – Dentist in Tadigadapa, Vijayawada",
+  title: "Chaitanya Dental Care – Dentist in Tadigadapa & Guru Nanak Colony, Vijayawada",
   absoluteTitle: true,
   description:
-    "Chaitanya Dental Care in Vijayawada — precision dentistry with in-house CAD/CAM technology, laser-assisted care, and an ethical patient-first approach. Book your visit today.",
+    "Chaitanya Dental Care in Vijayawada — two branches: Tadigadapa–Poranki and Guru Nanak Colony. Precision dentistry with in-house CAD/CAM technology, laser-assisted care, and an ethical patient-first approach. Book your visit today.",
   path: "/",
 });
 

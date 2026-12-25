@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/data/site";
 
 // Default social-share card for every page (1200×630), in the hero's palette.
-export const alt = `${siteConfig.name} — dental hospital in Tadigadapa, Vijayawada`;
+export const alt = `${siteConfig.name} — dental clinic in Tadigadapa & Guru Nanak Colony, Vijayawada`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -34,7 +34,7 @@ export default function OpengraphImage() {
             letterSpacing: 4,
           }}
         >
-          TADIGADAPA · VIJAYAWADA
+          TADIGADAPA · GURU NANAK COLONY · VIJAYAWADA
         </div>
         <div style={{ display: "flex", marginTop: 36, fontSize: 84, fontWeight: 800, color: "#0d2d3f", lineHeight: 1.05 }}>
           {siteConfig.name}

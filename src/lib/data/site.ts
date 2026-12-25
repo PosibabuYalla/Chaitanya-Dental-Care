@@ -20,7 +20,7 @@ export const siteConfig = {
   },
   /** Used for meta descriptions and structured data. */
   seoDescription:
-    "Chaitanya Dental Care in Vijayawada — founded in 2019 by Dr. Venigalla Chaitanya. Precision dentistry with in-house CAD/CAM technology, laser-assisted care, and an ethical patient-first approach.",
+    "Chaitanya Dental Care in Vijayawada — precision dentistry at two branches: Tadigadapa–Poranki and Guru Nanak Colony. In-house CAD/CAM technology, laser-assisted care, and an ethical patient-first approach.",
   hours: [
     { day: "Monday – Saturday", time: "9:00 AM – 8:00 PM" },
     { day: "Sunday", time: "10:00 AM – 2:00 PM (Emergencies only)" },

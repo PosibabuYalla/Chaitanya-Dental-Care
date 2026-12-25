@@ -71,38 +71,70 @@ export function pageMetadata({
 
 export const DENTIST_ID = `${SITE_URL}/#dentist`;
 
+const BRANCH2_ID = `${SITE_URL}/#dentist-gurunanak`;
+
+const openingHoursSpec = () =>
+  siteConfig.openingHours.map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.days,
+    opens: h.opens,
+    closes: h.closes,
+  }));
+
+/** Returns schema.org JSON-LD for both clinic branches. */
 export function dentistJsonLd() {
   const a = siteConfig.addressParts;
-  return {
-    "@context": "https://schema.org",
-    "@type": "Dentist",
-    "@id": DENTIST_ID,
-    name: siteConfig.name,
-    alternateName: siteConfig.shortName,
-    description: siteConfig.seoDescription,
+  const shared = {
     url: SITE_URL,
     image: absoluteUrl("/opengraph-image"),
     logo: absoluteUrl("/logo.png"),
-    telephone: siteConfig.phone.replace(/\s/g, ""),
     email: siteConfig.email,
     priceRange: "₹₹",
     medicalSpecialty: "Dentistry",
     areaServed: { "@type": "City", name: a.city },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: a.street,
-      addressLocality: a.locality,
-      addressRegion: a.region,
-      postalCode: a.postalCode,
-      addressCountry: a.country,
-    },
-    openingHoursSpecification: siteConfig.openingHours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: h.days,
-      opens: h.opens,
-      closes: h.closes,
-    })),
+    openingHoursSpecification: openingHoursSpec(),
   };
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Dentist",
+      "@id": DENTIST_ID,
+      name: `${siteConfig.name} – Tadigadapa, Poranki`,
+      alternateName: siteConfig.shortName,
+      description: siteConfig.seoDescription,
+      telephone: siteConfig.phone.replace(/\s/g, ""),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: a.street,
+        addressLocality: a.locality,
+        addressRegion: a.region,
+        postalCode: a.postalCode,
+        addressCountry: a.country,
+      },
+      hasMap: "https://maps.google.com/?q=Chaitanya+Dental+Care+Tadigadapa+Poranki+Vijayawada",
+      ...shared,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Dentist",
+      "@id": BRANCH2_ID,
+      name: `${siteConfig.name} – Guru Nanak Colony`,
+      alternateName: siteConfig.shortName,
+      description: siteConfig.seoDescription,
+      telephone: "+919402633333",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "4th Floor, Upstairs Union Bank, Road No. 2, Guru Nanak Colony",
+        addressLocality: "Vijayawada",
+        addressRegion: "Andhra Pradesh",
+        postalCode: "520008",
+        addressCountry: "IN",
+      },
+      hasMap: "https://maps.app.goo.gl/onk3pcQqHYJUG1Mn9?g_st=aw",
+      branchOf: { "@id": DENTIST_ID },
+      ...shared,
+    },
+  ];
 }
 
 export function websiteJsonLd() {

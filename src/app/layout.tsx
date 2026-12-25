@@ -28,7 +28,7 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${siteConfig.name} – Dentist in Tadigadapa, Vijayawada`,
+    default: `${siteConfig.name} – Dentist in Tadigadapa & Guru Nanak Colony, Vijayawada`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.seoDescription,
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="apple-touch-icon" href="/logo.png" />
       </head>
       <body className="flex min-h-full flex-col text-ink font-body">
-        <JsonLd data={[dentistJsonLd(), websiteJsonLd()]} />
+        <JsonLd data={[...dentistJsonLd(), websiteJsonLd()]} />
         <a
           href="#main-content"
           className="glass-pill fixed left-4 top-4 z-[100] -translate-y-24 px-5 py-3 text-sm font-semibold text-ink transition-transform focus:translate-y-0"

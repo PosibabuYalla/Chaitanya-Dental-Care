@@ -7,7 +7,7 @@ import ContactForm from "@/components/contact/ContactForm";
 export const metadata: Metadata = pageMetadata({
   title: "Contact & Directions",
   description:
-    "Visit Chaitanya Dental Care at Panchumarthi Complex, Tadigadapa, Poranki, Vijayawada. Call +91 86397 99150, email us, or check opening hours and directions.",
+    "Visit Chaitanya Dental Care at two branches in Vijayawada — Tadigadapa–Poranki (+91 86397 99150) and Guru Nanak Colony (+91 94026 33333). Check opening hours and get directions.",
   path: "/contact",
 });
 

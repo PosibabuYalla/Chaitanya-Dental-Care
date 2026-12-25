@@ -15,7 +15,16 @@ import crownMilling       from "@/components/gallery/inhouse-crown-milling.jpeg"
 import shadingMachine     from "@/components/gallery/Shading_Machine.jpeg";
 
 
-const BRANCHES = [
+import type { StaticImageData } from "next/image";
+
+type BranchData = {
+  id: string; index: string; area: string; name: string; description: string;
+  features: string[]; address: string; hours: string; phone: string;
+  secondaryPhone?: string; whatsapp: string; mapsUrl: string;
+  mainPhoto: StaticImageData; subPhotos: { src: StaticImageData; label: string }[]; flip: boolean;
+};
+
+const BRANCHES: BranchData[] = [
   {
     id: "tadigadapa",
     index: "CLINIC 01",
@@ -60,9 +69,7 @@ const BRANCHES = [
   },
 ];
 
-type Branch = typeof BRANCHES[number];
-
-function PhotoGrid({ branch }: { branch: Branch }) {
+function PhotoGrid({ branch }: { branch: BranchData }) {
   return (
     <div className="flex flex-col gap-3">
       {/* Main large photo */}
@@ -102,7 +109,7 @@ function PhotoGrid({ branch }: { branch: Branch }) {
   );
 }
 
-function DetailsPanel({ branch }: { branch: Branch }) {
+function DetailsPanel({ branch }: { branch: BranchData }) {
   return (
     <div className="flex flex-col justify-center gap-5">
       {/* label */}

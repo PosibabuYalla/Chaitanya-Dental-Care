@@ -28,7 +28,9 @@ function VideoBackground() {
   );
 }
 
-const branches = [
+type HeroBranch = { name: string; address: string; phone: string; secondaryPhone?: string; hours: string; mapsUrl: string };
+
+const branches: HeroBranch[] = [
   {
     name: "Tadigadapa – Poranki",
     address: "Panchumarthi Complex, Tadigadapa, Poranki",
@@ -40,6 +42,7 @@ const branches = [
     name: "Guru Nanak Colony",
     address: "Road No. 2, Guru Nanak Colony, Vijayawada",
     phone: "+91 94026 33333",
+    secondaryPhone: "+91 86397 99150",
     hours: "9 AM – 8 PM",
     mapsUrl: "https://maps.app.goo.gl/onk3pcQqHYJUG1Mn9?g_st=aw",
   },
@@ -101,7 +104,7 @@ export default function Hero() {
 
             <p className="max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
               Expert dentistry by experienced specialists — from routine checkups to advanced
-              implants, orthodontics, and cosmetic treatments. Conveniently located in Tadigadapa, Vijayawada.
+              implants, orthodontics, and cosmetic treatments. Two branches in Vijayawada: Tadigadapa and Guru Nanak Colony.
             </p>
 
             {/* Hours */}
